@@ -2,17 +2,28 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import { getSitemapRouteMeta, SITE_URL } from './src/lib/seo-sitemap.mjs';
 
 export default defineConfig({
-  site: 'https://realtextrepeater.com',
+  site: SITE_URL,
   trailingSlash: 'always',
   integrations: [
     sitemap({
+      lastmod: new Date(),
       filter: (page) =>
         !page.endsWith('/404/') &&
         !page.endsWith('/500/') &&
         !page.endsWith('/404.html') &&
         !page.endsWith('/500.html'),
+      serialize(item) {
+        const meta = getSitemapRouteMeta(item.url);
+        if (meta) {
+          item.lastmod = meta.lastmod;
+          item.changefreq = /** @type {any} */ (meta.changefreq);
+          item.priority = meta.priority;
+        }
+        return item;
+      },
       namespaces: {
         news: false,
         xhtml: false,

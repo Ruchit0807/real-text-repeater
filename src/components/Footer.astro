@@ -1,4 +1,5 @@
 ---
+import LogoMark from './LogoMark.astro';
 import { FOOTER_COLUMNS, SITE_META } from '../data/tools';
 ---
 
@@ -10,15 +11,7 @@ import { FOOTER_COLUMNS, SITE_META } from '../data/tools';
           href="/"
           class="focus-ring inline-flex items-center gap-2.5 rounded-sm text-ink transition-opacity hover:opacity-85"
         >
-          <span
-            class="flex h-6 w-6 items-center justify-center rounded-sm bg-primary text-on-primary"
-            aria-hidden="true"
-          >
-            <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M5 8h14M5 12h10M5 16h7" stroke-linecap="round" />
-              <circle cx="17.5" cy="16" r="1.5" fill="#0070f3" stroke="none" />
-            </svg>
-          </span>
+          <LogoMark size="sm" />
           <span class="text-[14px] font-semibold tracking-[-0.02em] text-ink" translate="no">
             {SITE_META.name}
           </span>

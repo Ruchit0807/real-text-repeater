@@ -116,6 +116,7 @@ export const HEADER_NAV_LINKS = [
   { label: 'Repeater', href: '/' },
   { label: 'Invisible Text', href: '/invisible-character/' },
   { label: 'Counter', href: '/counter/' },
+  { label: 'Zalgo / Glitch', href: '/glitch-text/' },
   { label: 'Fancy Fonts', href: '/fancy-text/' },
   { label: 'All Tools', href: '/tools/' },
 ];
@@ -147,7 +148,7 @@ export const FOOTER_COLUMNS = [
       { label: 'Contact Us', href: '/contact/' },
       { label: 'Privacy Policy', href: '/privacy/' },
       { label: 'Terms & Conditions', href: '/terms/' },
-      { label: 'Sitemap', href: '/sitemap-index.xml' },
+      { label: 'Sitemap', href: '/sitemap.xml' },
     ],
   },
 ];

@@ -1,4 +1,5 @@
 @import "tailwindcss" source("../");
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
   --font-sans: var(--font-geist), Arial, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -52,6 +53,41 @@
   /* Whisper & Floating Elevation */
   --shadow-whisper: 0px 1px 1px rgba(0, 0, 0, 0.04);
   --shadow-floating: 0px 2px 2px rgba(0, 0, 0, 0.04), 0px 8px 16px -4px rgba(0, 0, 0, 0.08);
+}
+
+:root {
+  color-scheme: light;
+  --hero-grid-line: rgba(235, 235, 235, 0.55);
+  --hero-mesh-opacity: 0.22;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --color-primary: #ededed;
+  --color-on-primary: #0a0a0a;
+  --color-ink: #ededed;
+  --color-body: #a1a1a1;
+  --color-mute: #888888;
+  --color-faint: #666666;
+  --color-hairline: #262626;
+  --color-hairline-soft: #1a1a1a;
+  --color-canvas: #0a0a0a;
+  --color-surface: #111111;
+  --color-surface-soft: #1a1a1a;
+
+  --color-link: #3291ff;
+  --color-link-deep: #68b5ff;
+  --color-link-soft: rgba(0, 112, 243, 0.22);
+  --color-error: #ff4d4d;
+  --color-error-deep: #ff7070;
+  --color-warning: #f5a623;
+  --color-warning-soft: rgba(245, 166, 35, 0.16);
+  --color-warning-deep: #f7b955;
+
+  --shadow-whisper: 0px 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-floating: 0px 4px 12px rgba(0, 0, 0, 0.5), 0px 16px 32px -8px rgba(0, 0, 0, 0.72);
+  --hero-grid-line: rgba(255, 255, 255, 0.065);
+  --hero-mesh-opacity: 0.26;
 }
 
 @layer base {
@@ -131,7 +167,7 @@
   height: 460px;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.22;
+  opacity: var(--hero-mesh-opacity);
   filter: blur(72px);
   background:
     radial-gradient(38% 58% at 18% 42%, var(--color-gradient-develop-start), transparent 72%),
@@ -144,9 +180,39 @@
 /* Subtle 1px hairline grid background inside hero */
 .vercel-hero-grid {
   background-image:
-    linear-gradient(to right, rgba(235, 235, 235, 0.55) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(235, 235, 235, 0.55) 1px, transparent 1px);
+    linear-gradient(to right, var(--hero-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hero-grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+/* Homepage Hero Heading Vertical Swipe / Swap Animation */
+.hero-swap-stack {
+  display: inline-grid;
+  position: relative;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.hero-swap-item {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(65%);
+  pointer-events: none;
+  transition:
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease;
+}
+
+.hero-swap-item.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.hero-swap-item.is-exiting {
+  opacity: 0;
+  transform: translateY(-65%);
+  pointer-events: none;
 }
 
 /* Reduced motion compliance */
