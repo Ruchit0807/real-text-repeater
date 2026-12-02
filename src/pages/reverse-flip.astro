@@ -1,0 +1,208 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import HandoffBanner from '../components/HandoffBanner.astro';
+import SendToMenu from '../components/SendToMenu.astro';
+import Icon from '../components/Icon.astro';
+import ToolCardsGrid from '../components/ToolCardsGrid.astro';
+import { SITE_META } from '../data/tools';
+
+const MODES = [
+  { id: 'reverse-chars', label: 'Reverse Characters', desc: 'Grapheme & emoji safe backwards' },
+  { id: 'upside-down', label: 'Upside Down (180°)', desc: 'Flip letters and reverse order' },
+  { id: 'flip-only', label: 'Flip Letters Only', desc: 'Keep left-to-right order' },
+  { id: 'reverse-words', label: 'Reverse Words', desc: 'Flip word order in sentences' },
+  { id: 'reverse-each-word', label: 'Reverse Each Word', desc: 'Mirror letters inside each word' },
+  { id: 'reverse-lines', label: 'Reverse Lines', desc: 'Bottom line becomes top line' },
+];
+---
+
+<Layout
+  title={`Text Reverser & Upside Down Flipper — ${SITE_META.name}`}
+  description="Reverse text backwards without breaking emojis, flip text 180 degrees upside down, reverse word order, or reverse multi-line lists."
+  canonicalPath="/reverse-flip/"
+>
+  <PageHero
+    eyebrow="ORIENTATION & MIRRORING"
+    title="Reverse text & flip letters upside down."
+    description="Grapheme-safe reversal preserves compound emojis and accents while supporting word-level, line-level, and 180° Unicode upside-down flipping."
+    compact
+  />
+
+  <section class="py-10 sm:py-12">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <HandoffBanner />
+
+      <div class="grid gap-6 lg:grid-cols-12">
+        <div class="space-y-4 rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)] sm:p-6 lg:col-span-6">
+          <div class="flex items-center justify-between gap-2">
+            <label for="rf-input" class="text-[14px] font-medium text-ink">
+              Original text
+            </label>
+            <button
+              type="button"
+              id="rf-clear-btn"
+              class="focus-ring inline-flex h-8 items-center gap-1 rounded-sm border border-hairline bg-surface px-2.5 text-[12px] font-medium text-body hover:bg-hairline-soft hover:text-error"
+            >
+              <Icon name="trash" class="h-3.5 w-3.5" />
+              <span>Clear</span>
+            </button>
+          </div>
+
+          <textarea
+            id="rf-input"
+            name="reverse-input"
+            rows="6"
+            autocomplete="off"
+            placeholder="Enter text or emojis to reverse or flip…"
+            class="focus-ring w-full rounded-sm border border-hairline bg-canvas px-3 py-2.5 text-[15px] leading-6 text-ink placeholder:text-mute"
+          >Hello World 🚀</textarea>
+
+          <div>
+            <span class="mono-eyebrow mb-2 block text-mute">Mode</span>
+            <div class="grid gap-2 sm:grid-cols-2">
+              {MODES.map((m) => (
+                <button
+                  type="button"
+                  data-rf-mode={m.id}
+                  aria-pressed={m.id === 'reverse-chars' ? 'true' : 'false'}
+                  class:list={[
+                    'focus-ring rounded-sm border p-2.5 text-left transition-colors',
+                    m.id === 'reverse-chars'
+                      ? 'border-ink bg-primary text-on-primary'
+                      : 'border-hairline bg-canvas text-ink hover:border-ink/25',
+                  ]}
+                >
+                  <div class="text-[13px] font-medium">{m.label}</div>
+                  <div
+                    data-rf-sub
+                    class:list={[
+                      'mt-0.5 text-[11px]',
+                      m.id === 'reverse-chars' ? 'text-on-primary/80' : 'text-mute',
+                    ]}
+                  >
+                    {m.desc}
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between space-y-4 rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)] sm:p-6 lg:col-span-6">
+          <div class="space-y-3">
+            <label for="rf-output" class="block text-[14px] font-medium text-ink">
+              Result
+            </label>
+            <textarea
+              id="rf-output"
+              name="reverse-output"
+              readonly
+              rows="10"
+              class="focus-ring min-h-[260px] w-full rounded-sm border border-hairline bg-canvas px-3 py-2.5 text-[15px] leading-6 text-ink"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                id="rf-copy-btn"
+                class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm bg-primary px-3.5 text-[13px] font-medium text-on-primary hover:opacity-90"
+              >
+                <Icon name="copy" class="h-3.5 w-3.5" />
+                <span>Copy</span>
+              </button>
+              <button
+                type="button"
+                id="rf-wa-btn"
+                class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-3 text-[13px] font-medium text-ink hover:bg-hairline-soft"
+              >
+                <Icon name="whatsapp" class="h-3.5 w-3.5" />
+                <span>WhatsApp</span>
+              </button>
+              <button
+                type="button"
+                id="rf-repeat-btn"
+                class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-3 text-[13px] font-medium text-ink hover:bg-hairline-soft"
+              >
+                <span>Repeat this</span>
+                <Icon name="arrow-right" class="h-3.5 w-3.5" />
+              </button>
+            </div>
+            <SendToMenu excludeId="reverse-flip" buttonLabel="Send to tool" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ToolCardsGrid excludeId="reverse-flip" />
+</Layout>
+
+<script>
+  import { copyToClipboard, sendToTool, shareToWhatsApp } from '../lib/text-utils';
+  import { transformReverseFlip, type ReverseFlipMode } from '../lib/unicode-styles';
+  import { setupHandoffBanner, setupSendToMenus } from '../lib/handoff-ui';
+
+  const inputEl = document.getElementById('rf-input') as HTMLTextAreaElement;
+  const outputEl = document.getElementById('rf-output') as HTMLTextAreaElement;
+  const modeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-rf-mode]'));
+
+  let activeMode: ReverseFlipMode = 'reverse-chars';
+
+  function render() {
+    outputEl.value = transformReverseFlip(inputEl.value, activeMode);
+    modeButtons.forEach((btn) => {
+      const active = btn.dataset.rfMode === activeMode;
+      btn.setAttribute('aria-pressed', String(active));
+      btn.className = active
+        ? 'focus-ring rounded-sm border border-ink bg-primary p-2.5 text-left text-on-primary transition-colors'
+        : 'focus-ring rounded-sm border border-hairline bg-canvas p-2.5 text-left text-ink transition-colors hover:border-ink/25';
+      const sub = btn.querySelector<HTMLElement>('[data-rf-sub]');
+      if (sub) {
+        sub.className = active ? 'mt-0.5 text-[11px] text-on-primary/80' : 'mt-0.5 text-[11px] text-mute';
+      }
+    });
+  }
+
+  setupHandoffBanner(
+    (incoming) => {
+      inputEl.value = incoming;
+    },
+    () => {
+      inputEl.value = 'Hello World 🚀';
+      render();
+    }
+  );
+
+  inputEl.addEventListener('input', render);
+
+  modeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeMode = (btn.dataset.rfMode as ReverseFlipMode) || 'reverse-chars';
+      render();
+    });
+  });
+
+  document.getElementById('rf-clear-btn')?.addEventListener('click', () => {
+    inputEl.value = '';
+    render();
+    inputEl.focus();
+  });
+
+  document.getElementById('rf-copy-btn')?.addEventListener('click', () => {
+    copyToClipboard(outputEl.value, 'Copied transformed text');
+  });
+
+  document.getElementById('rf-wa-btn')?.addEventListener('click', () => {
+    shareToWhatsApp(outputEl.value);
+  });
+
+  document.getElementById('rf-repeat-btn')?.addEventListener('click', () => {
+    sendToTool('/', outputEl.value, 'Reverser & Flipper');
+  });
+
+  setupSendToMenus(() => outputEl.value, 'Reverser & Flipper');
+  render();
+</script>

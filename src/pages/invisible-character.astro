@@ -1,0 +1,730 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import HandoffBanner from '../components/HandoffBanner.astro';
+import Icon from '../components/Icon.astro';
+import ToolCardsGrid from '../components/ToolCardsGrid.astro';
+import { INVISIBLE_CHARS } from '../lib/invisible-chars';
+import { SITE_META } from '../data/tools';
+
+const quickChars = INVISIBLE_CHARS.filter((c) => c.featured);
+const bulkChars = INVISIBLE_CHARS.slice(0, 16);
+---
+
+<Layout
+  title={`Invisible Character & Blank Text Generator (ㅤ) — ${SITE_META.name}`}
+  description="Copy invisible blank text (U+3164, U+2800, U+200B), generate bulk empty spaces, preserve Instagram bio line breaks, and inspect hidden Unicode characters."
+  canonicalPath="/invisible-character/"
+>
+  <PageHero
+    eyebrow="BLANK TEXT & UNICODE INSPECTOR"
+    title="Invisible characters, zero-width tools & X-ray inspector."
+    description="Copy verified blank characters for WhatsApp messages, Discord empty names, Instagram line breaks, and gaming nicknames—or inspect and strip hidden Unicode characters from any pasted text."
+    compact
+  />
+
+  <section class="py-10 sm:py-12">
+    <div class="mx-auto max-w-[1200px] space-y-8 px-4 sm:px-6">
+      <HandoffBanner />
+
+      <!-- 1. One-Click Quick Copy Cards -->
+      <div>
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-[20px] font-semibold tracking-[-0.02em] text-ink">
+            Method 1 — Quick Copy Blank Characters
+          </h2>
+          <span class="mono-eyebrow text-mute">ONE CLICK TO CLIPBOARD</span>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {quickChars.map((item) => (
+            <div class="flex flex-col justify-between rounded-md border border-hairline bg-surface p-4 shadow-[var(--shadow-whisper)]">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-[4px] border border-hairline bg-canvas px-1.5 py-0.5 font-mono text-[11px] font-medium text-ink" translate="no">
+                    {item.codePoint}
+                  </span>
+                  <span class="font-mono text-[11px] uppercase text-mute">{item.widthHint}</span>
+                </div>
+                <h3 class="mt-2.5 text-[15px] font-semibold text-ink">{item.name}</h3>
+                <p class="mt-1 text-[12px] leading-4 text-body">{item.compatibility}</p>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between gap-2 border-t border-hairline pt-3">
+                <code class="rounded-sm border border-hairline bg-canvas px-2 py-1 font-mono text-[12px] text-ink" translate="no">
+                  [{item.char}]
+                </code>
+                <button
+                  type="button"
+                  data-copy-char={item.char}
+                  data-copy-label={item.name}
+                  class="focus-ring inline-flex h-8 items-center gap-1.5 rounded-sm bg-primary px-3 text-[12px] font-medium text-on-primary transition-opacity hover:opacity-90"
+                >
+                  <Icon name="copy" class="h-3.5 w-3.5" />
+                  <span>Copy</span>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- 2. Bulk Blank Generator -->
+      <div class="rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)] sm:p-6">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-[20px] font-semibold tracking-[-0.02em] text-ink">
+              Method 2 — Custom Bulk Invisible Text Generator
+            </h2>
+            <p class="mt-1 text-[13px] text-body">
+              Generate 1 to 50,000 invisible characters of any type, optionally split onto separate blank lines.
+            </p>
+          </div>
+          <span class="font-mono text-[12px] text-mute tabular-nums-strict" id="inv-bulk-stats">
+            10 chars · 30 B
+          </span>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-12">
+          <div class="space-y-3 md:col-span-5">
+            <div>
+              <label for="inv-char-select" class="mb-1 block text-[13px] font-medium text-ink">
+                Invisible character type
+              </label>
+              <select
+                id="inv-char-select"
+                name="invisible-char-select"
+                class="focus-ring h-10 w-full rounded-sm border border-hairline bg-surface px-3 text-[13px] text-ink"
+              >
+                {bulkChars.map((item) => (
+                  <option value={item.char} selected={item.codePoint === 'U+3164'}>
+                    {item.name} ({item.codePoint})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <label for="inv-bulk-count" class="mb-1 block text-[13px] font-medium text-ink">
+                  Count
+                </label>
+                <div class="inline-flex items-center rounded-sm border border-hairline bg-surface">
+                  <button
+                    type="button"
+                    id="inv-dec-btn"
+                    aria-label="Decrease character count"
+                    class="focus-ring inline-flex h-9 w-9 items-center justify-center border-r border-hairline text-ink hover:bg-hairline-soft"
+                  >
+                    <Icon name="minus" class="h-3.5 w-3.5" />
+                  </button>
+                  <input
+                    id="inv-bulk-count"
+                    name="invisible-count"
+                    type="number"
+                    inputmode="numeric"
+                    min="1"
+                    max="50000"
+                    value="10"
+                    autocomplete="off"
+                    class="focus-ring h-9 w-20 bg-transparent px-2 text-center font-mono text-[14px] font-medium text-ink tabular-nums-strict"
+                  />
+                  <button
+                    type="button"
+                    id="inv-inc-btn"
+                    aria-label="Increase character count"
+                    class="focus-ring inline-flex h-9 w-9 items-center justify-center border-l border-hairline text-ink hover:bg-hairline-soft"
+                  >
+                    <Icon name="plus" class="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              <label class="inline-flex h-9 cursor-pointer items-center gap-2 text-[13px] text-body select-none">
+                <input
+                  type="checkbox"
+                  id="inv-bulk-newline"
+                  name="invisible-newline"
+                  class="h-4 w-4 rounded-[4px] border-hairline accent-primary"
+                />
+                <span>New line per char</span>
+              </label>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              {[1, 5, 10, 50, 100, 1000].map((qty) => (
+                <button
+                  type="button"
+                  data-inv-qty={qty}
+                  class="focus-ring rounded-sm border border-hairline bg-canvas px-2.5 py-1 font-mono text-[12px] font-medium text-body transition-colors hover:border-ink/25 hover:text-ink"
+                >
+                  {qty}×
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between space-y-3 md:col-span-7">
+            <div>
+              <label for="inv-bulk-preview" class="mb-1 block text-[13px] font-medium text-ink">
+                Bracketed preview (visible boundaries show real characters inside)
+              </label>
+              <textarea
+                id="inv-bulk-preview"
+                name="invisible-preview"
+                readonly
+                rows="4"
+                class="focus-ring w-full rounded-sm border border-hairline bg-canvas px-3 py-2 font-mono text-[13px] text-ink"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                id="inv-bulk-copy-btn"
+                class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm bg-primary px-4 text-[13px] font-medium text-on-primary transition-opacity hover:opacity-90"
+              >
+                <Icon name="copy" class="h-3.5 w-3.5" />
+                <span>Copy Invisible Text</span>
+              </button>
+              <button
+                type="button"
+                id="inv-bulk-wa-btn"
+                class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-3 text-[13px] font-medium text-ink transition-colors hover:bg-hairline-soft"
+              >
+                <Icon name="whatsapp" class="h-3.5 w-3.5" />
+                <span>WhatsApp</span>
+              </button>
+              <button
+                type="button"
+                id="inv-bulk-download-btn"
+                class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-3 text-[13px] font-medium text-ink transition-colors hover:bg-hairline-soft"
+              >
+                <Icon name="download" class="h-3.5 w-3.5" />
+                <span>.txt</span>
+              </button>
+              <button
+                type="button"
+                id="inv-bulk-send-repeater"
+                class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-3 text-[13px] font-medium text-ink transition-colors hover:bg-hairline-soft"
+              >
+                <span>Repeat in Repeater</span>
+                <Icon name="arrow-right" class="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. X-Ray Inspector & Instagram Line-Break Formatter -->
+      <div class="grid gap-6 lg:grid-cols-2">
+        <!-- Invisible X-Ray Inspector & Stripper -->
+        <div class="flex flex-col justify-between space-y-4 rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)] sm:p-6">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-[18px] font-semibold tracking-[-0.02em] text-ink">
+                  Invisible Character X-Ray Inspector
+                </h2>
+                <p class="mt-0.5 text-[12px] text-body">
+                  Verify blank copies, reveal exact Unicode codepoints, or strip hidden chars from text.
+                </p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  id="xray-paste-btn"
+                  class="focus-ring inline-flex h-8 items-center gap-1 rounded-sm border border-hairline bg-surface px-2.5 text-[12px] font-medium text-body hover:bg-hairline-soft hover:text-ink"
+                >
+                  <Icon name="paste" class="h-3.5 w-3.5" />
+                  <span>Paste</span>
+                </button>
+                <button
+                  type="button"
+                  id="xray-sample-btn"
+                  class="focus-ring inline-flex h-8 items-center rounded-sm border border-hairline bg-surface px-2.5 text-[12px] font-medium text-body hover:bg-hairline-soft hover:text-ink"
+                >
+                  Sample
+                </button>
+                <button
+                  type="button"
+                  id="xray-clear-btn"
+                  class="focus-ring inline-flex h-8 items-center rounded-sm border border-hairline bg-surface px-2.5 text-[12px] font-medium text-body hover:bg-hairline-soft hover:text-error"
+                >
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <label for="xray-input" class="sr-only">Text to inspect for invisible characters</label>
+            <textarea
+              id="xray-input"
+              name="xray-input"
+              rows="4"
+              autocomplete="off"
+              placeholder="Paste text here to test or reveal invisible characters…"
+              class="focus-ring w-full rounded-sm border border-hairline bg-canvas px-3 py-2 text-[14px] text-ink placeholder:text-mute"
+            ></textarea>
+
+            <div class="rounded-sm border border-hairline bg-canvas p-3">
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <span class="mono-eyebrow text-mute">X-Ray Highlight View</span>
+                <span
+                  id="xray-count-badge"
+                  aria-live="polite"
+                  class="rounded-[4px] border border-hairline bg-surface px-2 py-0.5 font-mono text-[11px] font-medium text-ink tabular-nums-strict"
+                >
+                  0 invisible characters
+                </span>
+              </div>
+              <div
+                id="xray-visual"
+                class="min-h-[68px] max-h-[160px] overflow-y-auto whitespace-pre-wrap break-words font-mono text-[13px] leading-6 text-ink"
+              >
+                <span class="text-mute">Waiting for input…</span>
+              </div>
+            </div>
+
+            <div id="xray-breakdown" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 border-t border-hairline pt-3">
+            <button
+              type="button"
+              id="xray-strip-btn"
+              class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm bg-primary px-3.5 text-[13px] font-medium text-on-primary transition-opacity hover:opacity-90"
+            >
+              Strip All Invisible Characters
+            </button>
+            <button
+              type="button"
+              id="xray-copy-clean-btn"
+              class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-3 text-[13px] font-medium text-ink hover:bg-hairline-soft"
+            >
+              <Icon name="copy" class="h-3.5 w-3.5" />
+              <span>Copy Clean Text</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Instagram / Social Blank-Line Formatter -->
+        <div class="flex flex-col justify-between space-y-4 rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)] sm:p-6">
+          <div class="space-y-3">
+            <div>
+              <h2 class="text-[18px] font-semibold tracking-[-0.02em] text-ink">
+                Instagram &amp; Bio Line-Break Formatter
+              </h2>
+              <p class="mt-0.5 text-[12px] text-body">
+                Social apps collapse empty lines in bios and captions. Paste your draft below to inject
+                invisible spacers on blank lines automatically.
+              </p>
+            </div>
+
+            <label for="ig-caption-input" class="sr-only">Caption with blank lines to preserve</label>
+            <textarea
+              id="ig-caption-input"
+              name="ig-caption-input"
+              rows="6"
+              autocomplete="off"
+              placeholder={"First paragraph…\n\nSecond paragraph after a clean empty line…\n\n#tags"}
+              class="focus-ring w-full rounded-sm border border-hairline bg-canvas px-3 py-2 text-[14px] leading-6 text-ink placeholder:text-mute"
+            ></textarea>
+
+            <div class="flex items-center justify-between gap-2 text-[12px] text-mute">
+              <span>Spacer character: <code class="font-mono text-ink" translate="no">U+3164 Hangul Filler</code></span>
+              <span id="ig-line-count" class="font-mono tabular-nums-strict">0 blank lines padded</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 border-t border-hairline pt-3">
+            <button
+              type="button"
+              id="ig-copy-btn"
+              class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm bg-primary px-4 text-[13px] font-medium text-on-primary transition-opacity hover:opacity-90"
+            >
+              <Icon name="copy" class="h-3.5 w-3.5" />
+              <span>Convert &amp; Copy Caption</span>
+            </button>
+            <button
+              type="button"
+              id="ig-clear-btn"
+              class="focus-ring inline-flex h-9 items-center rounded-sm border border-hairline bg-surface px-3 text-[13px] font-medium text-body hover:bg-hairline-soft hover:text-ink"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Searchable Verified Unicode Table -->
+      <div class="rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)] sm:p-6">
+        <div class="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div>
+            <h2 class="text-[20px] font-semibold tracking-[-0.02em] text-ink">
+              Complete Unicode Invisible Character Reference
+            </h2>
+            <p class="mt-0.5 text-[13px] text-body">
+              {INVISIBLE_CHARS.length} verified, deduplicated characters with one-click Char, HTML Entity, and JS Escape copy.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="inv-table-search" class="sr-only">Filter Unicode table</label>
+            <input
+              id="inv-table-search"
+              name="unicode-filter"
+              type="search"
+              autocomplete="off"
+              placeholder="Filter e.g. U+3164 or Braille…"
+              class="focus-ring h-9 w-56 rounded-sm border border-hairline bg-canvas px-3 text-[13px] text-ink placeholder:text-mute"
+            />
+          </div>
+        </div>
+
+        <div class="mb-4 flex flex-wrap gap-1.5" role="group" aria-label="Filter by Unicode category">
+          {[
+            { id: 'all', label: 'All' },
+            { id: 'filler', label: 'Fillers' },
+            { id: 'zero-width', label: 'Zero-Width' },
+            { id: 'space', label: 'Typographic Spaces' },
+            { id: 'bidi', label: 'Bidi & Breaks' },
+          ].map((cat) => (
+            <button
+              type="button"
+              data-inv-cat={cat.id}
+              aria-pressed={cat.id === 'all' ? 'true' : 'false'}
+              class:list={[
+                'focus-ring rounded-[64px] border px-3 py-1 text-[12px] font-medium transition-colors',
+                cat.id === 'all'
+                  ? 'border-ink bg-primary text-on-primary'
+                  : 'border-hairline bg-canvas text-body hover:text-ink',
+              ]}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+
+        <div class="overflow-x-auto rounded-sm border border-hairline">
+          <table class="w-full border-collapse text-left text-[13px]">
+            <thead class="border-b border-hairline bg-canvas font-mono text-[11px] uppercase text-mute">
+              <tr>
+                <th class="px-3 py-2.5 font-medium">Codepoint</th>
+                <th class="px-3 py-2.5 font-medium">Name &amp; Use Case</th>
+                <th class="px-3 py-2.5 font-medium">Sample</th>
+                <th class="px-3 py-2.5 font-medium">HTML</th>
+                <th class="px-3 py-2.5 text-right font-medium">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-hairline bg-surface" id="inv-table-body">
+              {INVISIBLE_CHARS.map((entry) => (
+                <tr
+                  data-inv-row
+                  data-cat={entry.category}
+                  data-search={`${entry.codePoint} ${entry.name} ${entry.shortTag} ${entry.compatibility} ${entry.decimalEntity}`.toLowerCase()}
+                  class="transition-colors hover:bg-canvas/70"
+                >
+                  <td class="px-3 py-2.5 align-top font-mono text-[12px] font-medium whitespace-nowrap text-ink" translate="no">
+                    {entry.codePoint}
+                  </td>
+                  <td class="px-3 py-2.5 align-top">
+                    <div class="font-medium text-ink">{entry.name}</div>
+                    <div class="mt-0.5 text-[12px] text-mute">{entry.compatibility}</div>
+                  </td>
+                  <td class="px-3 py-2.5 align-top font-mono text-[12px] whitespace-nowrap text-ink" translate="no">
+                    [{entry.char}]
+                  </td>
+                  <td class="px-3 py-2.5 align-top font-mono text-[12px] whitespace-nowrap text-body" translate="no">
+                    {entry.htmlEntity ?? entry.decimalEntity}
+                  </td>
+                  <td class="px-3 py-2.5 text-right align-top whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1">
+                      <button
+                        type="button"
+                        data-copy-char={entry.char}
+                        data-copy-label={entry.codePoint}
+                        class="focus-ring rounded-sm border border-hairline bg-surface px-2 py-1 text-[11px] font-medium text-ink hover:bg-hairline-soft"
+                      >
+                        Copy
+                      </button>
+                      <button
+                        type="button"
+                        data-copy-raw={entry.htmlEntity ?? entry.decimalEntity}
+                        class="focus-ring rounded-sm border border-hairline bg-canvas px-2 py-1 font-mono text-[11px] text-body hover:text-ink"
+                      >
+                        HTML
+                      </button>
+                      <button
+                        type="button"
+                        data-copy-raw={entry.jsEscape}
+                        class="focus-ring rounded-sm border border-hairline bg-canvas px-2 py-1 font-mono text-[11px] text-body hover:text-ink"
+                      >
+                        \u
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ToolCardsGrid excludeId="invisible" />
+</Layout>
+
+<script>
+  import {
+    copyToClipboard,
+    downloadTextFile,
+    formatBytes,
+    formatCount,
+    formatNumber,
+    sendToTool,
+    shareToWhatsApp,
+    showToast,
+  } from '../lib/text-utils';
+  import {
+    formatSocialLineBreaks,
+    inspectInvisibleCharacters,
+    stripInvisibleCharacters,
+  } from '../lib/invisible-chars';
+  import { setupHandoffBanner } from '../lib/handoff-ui';
+
+  const bulkCharSelect = document.getElementById('inv-char-select') as HTMLSelectElement;
+  const bulkCountInput = document.getElementById('inv-bulk-count') as HTMLInputElement;
+  const bulkNewlineEl = document.getElementById('inv-bulk-newline') as HTMLInputElement;
+  const bulkPreviewEl = document.getElementById('inv-bulk-preview') as HTMLTextAreaElement;
+  const bulkStatsEl = document.getElementById('inv-bulk-stats') as HTMLElement;
+
+  const xrayInput = document.getElementById('xray-input') as HTMLTextAreaElement;
+  const xrayVisual = document.getElementById('xray-visual') as HTMLElement;
+  const xrayCountBadge = document.getElementById('xray-count-badge') as HTMLElement;
+  const xrayBreakdown = document.getElementById('xray-breakdown') as HTMLElement;
+
+  const igInput = document.getElementById('ig-caption-input') as HTMLTextAreaElement;
+  const igLineCountEl = document.getElementById('ig-line-count') as HTMLElement;
+
+  let currentBulkPayload = '';
+
+  function renderBulkGenerator() {
+    const ch = bulkCharSelect.value || '\u3164';
+    const count = Math.max(1, Math.min(50_000, Number(bulkCountInput.value) || 1));
+    const useNewLine = bulkNewlineEl.checked;
+    currentBulkPayload = useNewLine
+      ? (ch + '\n').repeat(count - 1) + ch
+      : ch.repeat(count);
+
+    const previewSlice =
+      currentBulkPayload.length > 4000
+        ? currentBulkPayload.slice(0, 4000) + '…'
+        : currentBulkPayload;
+    bulkPreviewEl.value = `[${previewSlice}]`;
+
+    const bytes = new TextEncoder().encode(currentBulkPayload).length;
+    bulkStatsEl.textContent = `${formatCount(count, 'char')} · ${formatBytes(bytes)}`;
+  }
+
+  function renderXray() {
+    const val = xrayInput.value;
+    const result = inspectInvisibleCharacters(val);
+
+    xrayCountBadge.textContent = formatCount(result.totalInvisible, 'invisible character');
+
+    xrayVisual.replaceChildren();
+    if (!val) {
+      const placeholder = document.createElement('span');
+      placeholder.className = 'text-mute';
+      placeholder.textContent = 'Waiting for input…';
+      xrayVisual.appendChild(placeholder);
+    } else {
+      result.tokens.forEach((tok) => {
+        if (tok.type === 'text') {
+          xrayVisual.appendChild(document.createTextNode(tok.value));
+        } else {
+          const badge = document.createElement('span');
+          badge.className =
+            'mx-0.5 inline-block rounded-[4px] border border-link-soft bg-link-soft/45 px-1.5 py-0.5 font-mono text-[11px] font-medium text-link-deep';
+          badge.title = `${tok.name} (${tok.codePoint})`;
+          badge.textContent = `[${tok.codePoint} ${tok.shortTag}]`;
+          xrayVisual.appendChild(badge);
+        }
+      });
+    }
+
+    xrayBreakdown.replaceChildren();
+    result.breakdown.forEach((item) => {
+      const pill = document.createElement('span');
+      pill.className =
+        'rounded-sm border border-hairline bg-canvas px-2 py-1 font-mono text-[11px] text-ink tabular-nums-strict';
+      pill.textContent = `${item.codePoint} (${item.name}): ${formatNumber(item.count)}×`;
+      xrayBreakdown.appendChild(pill);
+    });
+  }
+
+  function updateIgCount() {
+    const raw = igInput.value;
+    if (!raw) {
+      igLineCountEl.textContent = '0 blank lines padded';
+      return;
+    }
+    const emptyLines = raw.split(/\r?\n/).filter((line) => line.trim().length === 0).length;
+    igLineCountEl.textContent = `${formatNumber(emptyLines)} blank line${emptyLines === 1 ? '' : 's'} padded`;
+  }
+
+  setupHandoffBanner(
+    (text) => {
+      xrayInput.value = text;
+      renderXray();
+    },
+    () => {
+      xrayInput.value = '';
+      renderXray();
+    }
+  );
+
+  // Quick copy buttons & table copy buttons
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-char]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const ch = btn.dataset.copyChar ?? '\u3164';
+      const label = btn.dataset.copyLabel ?? 'Invisible character';
+      copyToClipboard(ch, `Copied ${label} to clipboard`);
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-raw]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const raw = btn.dataset.copyRaw ?? '';
+      copyToClipboard(raw, `Copied ${raw}`);
+    });
+  });
+
+  // Bulk controls
+  [bulkCharSelect, bulkCountInput].forEach((el) =>
+    el.addEventListener('input', renderBulkGenerator)
+  );
+  bulkNewlineEl.addEventListener('change', renderBulkGenerator);
+
+  document.getElementById('inv-dec-btn')?.addEventListener('click', () => {
+    bulkCountInput.value = String(Math.max(1, (Number(bulkCountInput.value) || 1) - 1));
+    renderBulkGenerator();
+  });
+
+  document.getElementById('inv-inc-btn')?.addEventListener('click', () => {
+    bulkCountInput.value = String(Math.min(50_000, (Number(bulkCountInput.value) || 1) + 1));
+    renderBulkGenerator();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-inv-qty]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      bulkCountInput.value = btn.dataset.invQty ?? '10';
+      renderBulkGenerator();
+    });
+  });
+
+  document.getElementById('inv-bulk-copy-btn')?.addEventListener('click', () => {
+    copyToClipboard(currentBulkPayload, 'Copied invisible characters to clipboard');
+  });
+
+  document.getElementById('inv-bulk-wa-btn')?.addEventListener('click', () => {
+    shareToWhatsApp(currentBulkPayload);
+  });
+
+  document.getElementById('inv-bulk-download-btn')?.addEventListener('click', () => {
+    downloadTextFile('invisible-text.txt', currentBulkPayload);
+  });
+
+  document.getElementById('inv-bulk-send-repeater')?.addEventListener('click', () => {
+    sendToTool('/', currentBulkPayload, 'Invisible Character');
+  });
+
+  // X-Ray Inspector controls
+  xrayInput.addEventListener('input', renderXray);
+
+  document.getElementById('xray-paste-btn')?.addEventListener('click', async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      xrayInput.value = text;
+      renderXray();
+      showToast('Pasted text into X-Ray inspector');
+    } catch {
+      showToast('Press Ctrl+V / ⌘V inside the inspector box to paste');
+    }
+  });
+
+  document.getElementById('xray-sample-btn')?.addEventListener('click', () => {
+    xrayInput.value = 'Hello\u200BWorld\u3164!\u2800Test\u00A0Space';
+    renderXray();
+  });
+
+  document.getElementById('xray-clear-btn')?.addEventListener('click', () => {
+    xrayInput.value = '';
+    renderXray();
+  });
+
+  document.getElementById('xray-strip-btn')?.addEventListener('click', () => {
+    const cleaned = stripInvisibleCharacters(xrayInput.value);
+    xrayInput.value = cleaned;
+    renderXray();
+    showToast('Stripped all invisible characters');
+  });
+
+  document.getElementById('xray-copy-clean-btn')?.addEventListener('click', () => {
+    const cleaned = stripInvisibleCharacters(xrayInput.value);
+    copyToClipboard(cleaned, 'Copied cleaned text to clipboard');
+  });
+
+  // Instagram blank-line formatter
+  igInput.addEventListener('input', updateIgCount);
+
+  document.getElementById('ig-copy-btn')?.addEventListener('click', () => {
+    if (!igInput.value) {
+      showToast('Enter a caption first');
+      return;
+    }
+    const formatted = formatSocialLineBreaks(igInput.value, '\u3164');
+    copyToClipboard(formatted, 'Copied Instagram-safe caption with preserved line breaks');
+  });
+
+  document.getElementById('ig-clear-btn')?.addEventListener('click', () => {
+    igInput.value = '';
+    updateIgCount();
+  });
+
+  // Table search & category filters
+  const tableSearchInput = document.getElementById('inv-table-search') as HTMLInputElement;
+  const catButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-inv-cat]'));
+  const tableRows = Array.from(document.querySelectorAll<HTMLTableRowElement>('[data-inv-row]'));
+  let activeCat = 'all';
+
+  function filterTable() {
+    const q = tableSearchInput.value.trim().toLowerCase();
+    tableRows.forEach((row) => {
+      const catMatch = activeCat === 'all' || row.dataset.cat === activeCat;
+      const qMatch = !q || (row.dataset.search ?? '').includes(q);
+      row.hidden = !(catMatch && qMatch);
+    });
+  }
+
+  tableSearchInput.addEventListener('input', filterTable);
+
+  catButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCat = btn.dataset.invCat ?? 'all';
+      catButtons.forEach((other) => {
+        const active = other === btn;
+        other.setAttribute('aria-pressed', String(active));
+        other.className = active
+          ? 'focus-ring rounded-[64px] border border-ink bg-primary px-3 py-1 text-[12px] font-medium text-on-primary transition-colors'
+          : 'focus-ring rounded-[64px] border border-hairline bg-canvas px-3 py-1 text-[12px] font-medium text-body transition-colors hover:text-ink';
+      });
+      filterTable();
+    });
+  });
+
+  renderBulkGenerator();
+  renderXray();
+  updateIgCount();
+</script>

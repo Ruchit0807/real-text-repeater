@@ -1,0 +1,90 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import ToolCardsGrid from '../components/ToolCardsGrid.astro';
+import Icon from '../components/Icon.astro';
+import { SITE_META } from '../data/tools';
+
+interface Props {
+  error?: unknown;
+}
+
+const { error } = Astro.props;
+const errorName = error instanceof Error ? error.name : undefined;
+---
+
+<Layout
+  title={`500 — Unexpected Error | ${SITE_META.name}`}
+  description="An unexpected error occurred while serving this page on Real Text Repeater. Reload the page or return to the Text Repeater home."
+  noindex
+>
+  <PageHero
+    eyebrow="ERROR 500 · INTERNAL ERROR"
+    title="Something went wrong."
+    description="An unexpected error occurred while loading this page. Try refreshing your browser, or jump straight back to the Text Repeater workbench."
+    compact
+  >
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <button
+        type="button"
+        id="error-500-reload"
+        class="focus-ring inline-flex h-10 items-center gap-2 rounded-pill bg-primary px-5 text-[14px] font-medium text-on-primary transition-opacity hover:opacity-90"
+      >
+        <span>Reload Page</span>
+      </button>
+      <a
+        href="/"
+        class="focus-ring inline-flex h-10 items-center gap-2 rounded-pill border border-hairline bg-surface px-5 text-[14px] font-medium text-ink transition-colors hover:bg-hairline-soft"
+      >
+        <span>Back to Text Repeater</span>
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </a>
+      <a
+        href="/contact/"
+        class="focus-ring inline-flex h-10 items-center rounded-pill border border-hairline bg-surface px-5 text-[14px] font-medium text-body transition-colors hover:bg-hairline-soft hover:text-ink"
+      >
+        Contact Support
+      </a>
+    </div>
+  </PageHero>
+
+  <section class="py-10">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <div class="grid gap-4 rounded-md border border-hairline bg-surface p-6 shadow-[var(--shadow-whisper)] sm:grid-cols-2">
+        <div>
+          <p class="mono-eyebrow text-error">STATUS · HTTP 500</p>
+          <h2 class="mt-1.5 text-[18px] font-semibold tracking-[-0.02em] text-ink">
+            What you can try next
+          </h2>
+          <p class="mt-2 text-[14px] leading-6 text-body">
+            Because all text processing on <span translate="no">{SITE_META.domain}</span> happens locally in your
+            browser, your saved notepad drafts and favorites remain intact in local storage. Reloading or
+            navigating to another utility usually resolves transient request failures.
+          </p>
+          {errorName && (
+            <p class="mt-3 font-mono text-[12px] text-mute">
+              Code: {errorName}
+            </p>
+          )}
+        </div>
+
+        <div class="rounded-sm border border-hairline bg-canvas p-4 text-[13px] leading-6 text-body">
+          <p class="mono-eyebrow mb-2 text-ink">QUICK CHECKLIST</p>
+          <ul class="space-y-1.5">
+            <li>• Refresh the page or hard-reload (<kbd class="rounded-[4px] border border-hairline bg-surface px-1.5 py-0.5 font-mono text-[11px] text-ink" translate="no">Ctrl/⌘ + Shift + R</kbd>)</li>
+            <li>• Check your network connection if loading a new route</li>
+            <li>• If the issue persists, let us know on the <a href="/contact/" class="focus-ring text-link hover:underline">Contact Us</a> page</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ToolCardsGrid heading="Explore all utilities" eyebrow="TOOLKIT" />
+</Layout>
+
+<script>
+  document.getElementById('error-500-reload')?.addEventListener('click', () => {
+    window.location.reload();
+  });
+</script>

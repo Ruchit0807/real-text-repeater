@@ -1,0 +1,88 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE_META } from '../data/tools';
+---
+
+<Layout
+  title={`Privacy Policy — ${SITE_META.name}`}
+  description="Privacy Policy for Real Text Repeater. All text repetition, Unicode inspection, and notepad utilities run 100% locally in your browser."
+  canonicalPath="/privacy/"
+>
+  <PageHero
+    eyebrow="LEGAL & TRUST"
+    title="Privacy Policy"
+    description="Real Text Repeater processes all text locally in your browser with no server uploads, no user accounts, and no ad trackers."
+    compact
+  />
+
+  <section class="py-12">
+    <div class="mx-auto max-w-3xl space-y-6 px-4 sm:px-6">
+      <div class="rounded-md border border-hairline bg-surface p-6 shadow-[var(--shadow-whisper)] space-y-5 text-[14px] leading-6 text-body sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-4 text-[12px] text-mute">
+          <span class="font-mono uppercase">Document: Privacy Policy</span>
+          <span class="font-mono">Last updated: December 2, 2026</span>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-[18px] font-semibold tracking-[-0.02em] text-ink">1. Local Browser Processing</h2>
+          <p>
+            All utilities on <span translate="no">{SITE_META.domain}</span> execute entirely within your web browser.
+            Text entered into the Text Repeater, Invisible Character Inspector, Word &amp; Token Counter, Case Converter,
+            Unicode Stylers, Reverser &amp; Flipper, Glitch Text Generator, and Browser Notepad is never transmitted
+            to or stored on any external server.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-[18px] font-semibold tracking-[-0.02em] text-ink">2. Local Storage &amp; Session Storage</h2>
+          <p>
+            Certain convenience features—such as your recent repeater jobs, starred font favorites,
+            Browser Notepad tabs, and temporary cross-tool handoffs—use your browser’s built-in{' '}
+            <code class="font-mono text-ink" translate="no">localStorage</code> and{' '}
+            <code class="font-mono text-ink" translate="no">sessionStorage</code>. This data stays solely on
+            your device, and you can clear it at any time using the in-app clear actions or your browser settings.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-[18px] font-semibold tracking-[-0.02em] text-ink">3. Cookies &amp; Analytics</h2>
+          <p>
+            <span translate="no">{SITE_META.name}</span> does not use advertising cookies, behavioral tracking pixels,
+            or third-party marketing trackers. Standard web server or CDN access logs may temporarily process technical
+            request metadata (such as HTTP status codes and requested paths) strictly to deliver static assets reliably.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-[18px] font-semibold tracking-[-0.02em] text-ink">4. External Sharing &amp; Links</h2>
+          <p>
+            When you explicitly click the WhatsApp share button or Share Link action, your browser
+            opens the selected platform or copies a URL containing your chosen configuration parameters.
+            External websites and apps you open are governed by their own privacy policies.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-[18px] font-semibold tracking-[-0.02em] text-ink">5. Policy Updates</h2>
+          <p>
+            We may update this Privacy Policy periodically to reflect improvements to our utilities or legal
+            requirements. The “Last updated” date at the top of this page indicates the most recent revision.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-[18px] font-semibold tracking-[-0.02em] text-ink">6. Contact</h2>
+          <p>
+            Questions about privacy can be sent through our{' '}
+            <a href="/contact/" class="focus-ring text-link hover:underline">Contact Us</a>{' '}
+            page or directly to{' '}
+            <a href={`mailto:${SITE_META.email}`} class="focus-ring text-link hover:underline" translate="no">
+              {SITE_META.email}
+            </a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

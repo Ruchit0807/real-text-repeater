@@ -1,11 +1,1003 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import HandoffBanner from '../components/HandoffBanner.astro';
+import SendToMenu from '../components/SendToMenu.astro';
+import ToolCardsGrid from '../components/ToolCardsGrid.astro';
+import { SITE_META } from '../data/tools';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const QUICK_EMOJIS = ['🔥', '❤️', '😂', '👍', '🎉', '💯', '✨', '🙏', '😍', '💪', '🌟', '👏', '😊', '🤣'];
+
+const PRESETS = [
+  { label: 'Hello!', text: 'Hello!', count: 10, sep: 'newline' },
+  { label: 'I love you ❤️ (100×)', text: 'I love you ❤️', count: 100, sep: 'newline' },
+  { label: 'Om Namah Shivaya 🙏 (108×)', text: 'Om Namah Shivaya 🙏', count: 108, sep: 'newline' },
+  { label: 'Miss you 🥺 (50×)', text: 'I miss you 🥺', count: 50, sep: 'newline' },
+  { label: 'Good Morning ☀️', text: 'Good Morning ☀️', count: 10, sep: 'newline' },
+  { label: 'Day {i}: Done ✅', text: 'Day {i}: Done ✅', count: 10, sep: 'newline' },
+  { label: 'QA Stress (10k)', text: 'Test ', count: 10000, sep: 'none' },
+];
+
+const COUNT_PILLS = [
+  { label: '10×', count: 10 },
+  { label: '50×', count: 50 },
+  { label: '100×', count: 100 },
+  { label: '108×', count: 108 },
+  { label: '500×', count: 500 },
+  { label: '1k', count: 1000 },
+  { label: '10k', count: 10000 },
+  { label: '100k', count: 100000 },
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title={`${SITE_META.name} — Repeat Text, Emojis & Patterns Up to 1,000,000 Times`}
+  description="Repeat any text, emoji, or numbered template up to 1,000,000 times instantly in your browser. Custom separators, inline styling, live metrics, and one-click copy or WhatsApp share."
+  canonicalPath="/"
+>
+  <!-- Hero Band (Vercel Mesh Gradient strictly confined here per DESIGN.md) -->
+  <section class="vercel-hero-mesh vercel-hero-grid border-b border-hairline bg-canvas">
+    <div class="relative z-10 mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="mono-eyebrow mb-3 text-mute">TEXT UTILITY SUITE · REALTEXTREPEATER.COM</p>
+        <h1 class="text-[36px] leading-[1.06] font-semibold tracking-[-0.04em] text-ink sm:text-[48px] sm:leading-[48px] sm:tracking-[-2.4px]">
+          Repeat text, emojis, and patterns at scale.
+        </h1>
+        <p class="mx-auto mt-4 max-w-2xl text-[16px] leading-6 text-body">
+          Live-updating text repeater up to 1,000,000× with custom delimiters, numbered templates,
+          inline Unicode styles, and instant export. 100% private in your browser.
+        </p>
+
+        <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <a
+            href="#repeater-workbench"
+            class="focus-ring inline-flex h-11 w-full items-center justify-center rounded-pill bg-primary px-5 text-[16px] font-medium text-on-primary transition-opacity duration-150 hover:opacity-90 sm:w-auto"
+          >
+            Start Repeating
+          </a>
+          <a
+            href="/invisible-character/"
+            class="focus-ring inline-flex h-11 w-full items-center justify-center rounded-pill border border-hairline bg-surface px-5 text-[16px] font-medium text-ink transition-colors duration-150 hover:bg-hairline-soft sm:w-auto"
+          >
+            Invisible Character Tool
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Text Repeater Workbench -->
+  <section id="repeater-workbench" class="scroll-mt-20 py-10 sm:py-12">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <HandoffBanner />
+
+      <div class="grid gap-6 lg:grid-cols-12">
+        <!-- Left Panel: Input & Controls -->
+        <div class="space-y-5 rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)] sm:p-6 lg:col-span-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="rep-input" class="text-[14px] font-medium tracking-[-0.01em] text-ink">
+              Text or emojis to repeat
+            </label>
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                id="rep-paste-btn"
+                class="focus-ring inline-flex h-8 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-2.5 text-[12px] font-medium text-body transition-colors hover:bg-hairline-soft hover:text-ink"
+              >
+                <Icon name="paste" class="h-3.5 w-3.5" />
+                <span>Paste</span>
+              </button>
+              <button
+                type="button"
+                id="rep-clear-btn"
+                class="focus-ring inline-flex h-8 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-2.5 text-[12px] font-medium text-body transition-colors hover:bg-hairline-soft hover:text-error"
+              >
+                <Icon name="trash" class="h-3.5 w-3.5" />
+                <span>Clear</span>
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="rep-input"
+            name="repeat-input"
+            rows="4"
+            autocomplete="off"
+            placeholder="Type or paste text, emojis, or use {i} for line numbers…"
+            class="focus-ring w-full resize-y rounded-sm border border-hairline bg-canvas px-3 py-2.5 text-[15px] leading-6 text-ink placeholder:text-mute"
+          >Hello!</textarea>
+
+          <!-- Input Live Stats -->
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[12px] text-mute tabular-nums-strict">
+            <span id="rep-input-stats">Words: 1 · Graphemes: 6 · UTF-16: 6</span>
+            <span class="font-mono text-[11px]">Tip: use {"{i}"} for auto-numbering</span>
+          </div>
+
+          <!-- Quick Emoji & Blank Insert Bar -->
+          <div>
+            <div class="mb-2 flex items-center justify-between">
+              <span class="mono-eyebrow text-mute">Quick Insert</span>
+              <button
+                type="button"
+                data-insert-token="\u3164"
+                class="focus-ring rounded-sm border border-hairline bg-canvas px-2 py-0.5 font-mono text-[11px] font-medium text-body transition-colors hover:border-ink/25 hover:text-ink"
+                title="Insert Hangul Filler (U+3164)"
+              >
+                + Blank [ㅤ]
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              {QUICK_EMOJIS.map((emoji) => (
+                <button
+                  type="button"
+                  data-insert-token={emoji}
+                  aria-label={`Insert ${emoji}`}
+                  class="focus-ring inline-flex h-8 w-8 items-center justify-center rounded-sm border border-hairline bg-surface text-[15px] transition-colors hover:bg-hairline-soft"
+                >
+                  {emoji}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Ready-to-Send Smart Presets -->
+          <div>
+            <span class="mono-eyebrow mb-2 block text-mute">Smart Presets</span>
+            <div class="flex flex-wrap gap-1.5">
+              {PRESETS.map((preset) => (
+                <button
+                  type="button"
+                  data-preset-text={preset.text}
+                  data-preset-count={preset.count}
+                  data-preset-sep={preset.sep}
+                  class="focus-ring rounded-[64px] border border-hairline bg-canvas px-3 py-1 text-[12px] font-medium text-body transition-colors hover:border-ink/25 hover:bg-surface hover:text-ink"
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Repetitions Counter & Quick Pills -->
+          <div class="border-t border-hairline pt-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <label for="rep-count" class="text-[14px] font-medium text-ink">
+                Repetitions <span class="font-normal text-mute">(up to 1,000,000)</span>
+              </label>
+
+              <div class="inline-flex items-center rounded-sm border border-hairline bg-surface">
+                <button
+                  type="button"
+                  id="rep-dec-btn"
+                  aria-label="Decrease repetitions"
+                  class="focus-ring inline-flex h-9 w-9 items-center justify-center border-r border-hairline text-ink transition-colors hover:bg-hairline-soft"
+                >
+                  <Icon name="minus" class="h-3.5 w-3.5" />
+                </button>
+                <input
+                  id="rep-count"
+                  name="repeat-count"
+                  type="number"
+                  inputmode="numeric"
+                  min="1"
+                  max="1000000"
+                  value="10"
+                  autocomplete="off"
+                  class="focus-ring h-9 w-24 bg-transparent px-2 text-center font-mono text-[14px] font-medium text-ink tabular-nums-strict"
+                />
+                <button
+                  type="button"
+                  id="rep-inc-btn"
+                  aria-label="Increase repetitions"
+                  class="focus-ring inline-flex h-9 w-9 items-center justify-center border-l border-hairline text-ink transition-colors hover:bg-hairline-soft"
+                >
+                  <Icon name="plus" class="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-2.5 flex flex-wrap gap-1.5">
+              {COUNT_PILLS.map((pill) => (
+                <button
+                  type="button"
+                  data-count-pill={pill.count}
+                  aria-pressed={pill.count === 10 ? 'true' : 'false'}
+                  class:list={[
+                    'focus-ring rounded-sm border px-2.5 py-1 font-mono text-[12px] font-medium transition-colors',
+                    pill.count === 10
+                      ? 'border-ink bg-primary text-on-primary'
+                      : 'border-hairline bg-canvas text-body hover:border-ink/25 hover:text-ink',
+                  ]}
+                >
+                  {pill.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Separator & Formatting Controls -->
+          <div class="space-y-3 border-t border-hairline pt-4">
+            <span class="mono-eyebrow block text-mute">Separator &amp; Spacing</span>
+            <div class="flex flex-wrap gap-1.5" role="group" aria-label="Separator preset">
+              {[
+                { id: 'newline', label: 'New Line' },
+                { id: 'space', label: 'Space' },
+                { id: 'comma', label: 'Comma' },
+                { id: 'none', label: 'None' },
+                { id: 'custom', label: 'Custom' },
+              ].map((sep) => (
+                <button
+                  type="button"
+                  data-sep-preset={sep.id}
+                  aria-pressed={sep.id === 'newline' ? 'true' : 'false'}
+                  class:list={[
+                    'focus-ring rounded-sm border px-3 py-1.5 text-[13px] font-medium transition-colors',
+                    sep.id === 'newline'
+                      ? 'border-ink bg-primary text-on-primary'
+                      : 'border-hairline bg-surface text-body hover:bg-hairline-soft hover:text-ink',
+                  ]}
+                >
+                  {sep.label}
+                </button>
+              ))}
+            </div>
+
+            <div id="rep-custom-sep-wrap" hidden class="space-y-1.5">
+              <label for="rep-custom-sep" class="block text-[12px] font-medium text-body">
+                Custom separator <span class="text-mute">(supports \n for newline, \t for tab)</span>
+              </label>
+              <input
+                id="rep-custom-sep"
+                name="custom-separator"
+                type="text"
+                autocomplete="off"
+                placeholder="e.g. • or | or \n---"
+                class="focus-ring h-9 w-full rounded-sm border border-hairline bg-surface px-3 font-mono text-[13px] text-ink placeholder:text-mute"
+              />
+            </div>
+
+            <div class="flex flex-wrap gap-x-5 gap-y-2 pt-1">
+              <label class="inline-flex cursor-pointer items-center gap-2 text-[13px] text-body select-none">
+                <input
+                  type="checkbox"
+                  id="rep-add-newline"
+                  name="add-newline"
+                  class="h-4 w-4 rounded-[4px] border-hairline accent-primary"
+                />
+                <span>Append new line</span>
+              </label>
+              <label class="inline-flex cursor-pointer items-center gap-2 text-[13px] text-body select-none">
+                <input
+                  type="checkbox"
+                  id="rep-add-space"
+                  name="add-space"
+                  class="h-4 w-4 rounded-[4px] border-hairline accent-primary"
+                />
+                <span>Append space</span>
+              </label>
+              <label class="inline-flex cursor-pointer items-center gap-2 text-[13px] text-body select-none">
+                <input
+                  type="checkbox"
+                  id="rep-trailing-sep"
+                  name="trailing-sep"
+                  class="h-4 w-4 rounded-[4px] border-hairline accent-primary"
+                />
+                <span>Trailing separator</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Advanced Pattern & Inline Styling Options -->
+          <details class="rounded-sm border border-hairline bg-canvas p-3.5">
+            <summary class="cursor-pointer text-[13px] font-medium text-ink select-none">
+              Advanced options: inline style, numbering, prefix &amp; suffix
+            </summary>
+
+            <div class="mt-4 grid gap-3 sm:grid-cols-2">
+              <div>
+                <label for="rep-transform" class="mb-1 block text-[12px] font-medium text-body">
+                  Pre-repeat transform
+                </label>
+                <select
+                  id="rep-transform"
+                  name="pre-transform"
+                  class="focus-ring h-9 w-full rounded-sm border border-hairline bg-surface px-2.5 text-[13px] text-ink"
+                >
+                  <option value="none">None (original)</option>
+                  <option value="upper">UPPERCASE</option>
+                  <option value="lower">lowercase</option>
+                  <option value="title">Title Case</option>
+                  <option value="reverse">Reverse characters</option>
+                  <option value="flip">Upside down (180°)</option>
+                  <option value="bold-sans">𝗕𝗼𝗹𝗱 𝗦𝗮𝗻𝘀 (Unicode)</option>
+                  <option value="small-caps">ꜱᴍᴀʟʟ ᴄᴀᴘꜱ</option>
+                  <option value="zalgo">Zalgo Glitch</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="rep-numbering" class="mb-1 block text-[12px] font-medium text-body">
+                  Auto-numbering
+                </label>
+                <select
+                  id="rep-numbering"
+                  name="numbering"
+                  class="focus-ring h-9 w-full rounded-sm border border-hairline bg-surface px-2.5 text-[13px] text-ink"
+                >
+                  <option value="none">Off</option>
+                  <option value="dot">1. Item</option>
+                  <option value="paren">1) Item</option>
+                  <option value="padded">[001] Item</option>
+                  <option value="template">Replace {"{i}"} placeholder</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="rep-prefix" class="mb-1 block text-[12px] font-medium text-body">
+                  Prefix (before each item)
+                </label>
+                <input
+                  id="rep-prefix"
+                  name="prefix"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="e.g. - or • "
+                  class="focus-ring h-9 w-full rounded-sm border border-hairline bg-surface px-2.5 font-mono text-[13px] text-ink placeholder:text-mute"
+                />
+              </div>
+
+              <div>
+                <label for="rep-suffix" class="mb-1 block text-[12px] font-medium text-body">
+                  Suffix (after each item)
+                </label>
+                <input
+                  id="rep-suffix"
+                  name="suffix"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="e.g. !"
+                  class="focus-ring h-9 w-full rounded-sm border border-hairline bg-surface px-2.5 font-mono text-[13px] text-ink placeholder:text-mute"
+                />
+              </div>
+            </div>
+
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+              <label class="inline-flex cursor-pointer items-center gap-2 text-[13px] text-body select-none">
+                <input
+                  type="checkbox"
+                  id="rep-shuffle"
+                  name="shuffle-lines"
+                  class="h-4 w-4 rounded-[4px] border-hairline accent-primary"
+                />
+                <span>Shuffle multi-line input items</span>
+              </label>
+
+              <button
+                type="button"
+                id="rep-regen-btn"
+                class="focus-ring inline-flex h-8 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-2.5 text-[12px] font-medium text-ink transition-colors hover:bg-hairline-soft"
+              >
+                <Icon name="shuffle" class="h-3.5 w-3.5" />
+                <span>Regenerate</span>
+              </button>
+            </div>
+          </details>
+        </div>
+
+        <!-- Right Panel: Output, Metrics & Exports -->
+        <div class="flex flex-col justify-between space-y-4 rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)] sm:p-6 lg:col-span-6">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="rep-output" class="text-[14px] font-medium tracking-[-0.01em] text-ink">
+                Repeated output
+              </label>
+
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  id="rep-select-btn"
+                  class="focus-ring inline-flex h-8 items-center rounded-sm border border-hairline bg-surface px-2.5 text-[12px] font-medium text-body transition-colors hover:bg-hairline-soft hover:text-ink"
+                >
+                  Select
+                </button>
+                <SendToMenu excludeId="repeater" buttonLabel="Send to tool" />
+              </div>
+            </div>
+
+            <div
+              id="rep-notice"
+              role="status"
+              aria-live="polite"
+              hidden
+              class="rounded-sm border border-warning-soft bg-warning-soft/60 px-3 py-2 text-[12px] font-medium text-warning-deep"
+            ></div>
+
+            <textarea
+              id="rep-output"
+              name="repeat-output"
+              readonly
+              rows="12"
+              aria-label="Repeated text output"
+              class="focus-ring min-h-[270px] w-full resize-y rounded-sm border border-hairline bg-canvas px-3 py-2.5 font-mono text-[13px] leading-5 text-ink"
+            ></textarea>
+
+            <!-- Output Live Metrics -->
+            <div class="grid grid-cols-2 gap-2 sm:grid-cols-5">
+              {[
+                { id: 'stat-chars', label: 'Chars' },
+                { id: 'stat-words', label: 'Words' },
+                { id: 'stat-lines', label: 'Lines' },
+                { id: 'stat-bytes', label: 'Size' },
+                { id: 'stat-tokens', label: 'Tokens' },
+              ].map((stat) => (
+                <div class="rounded-sm border border-hairline bg-canvas px-2.5 py-2">
+                  <div class="font-mono text-[10px] uppercase text-mute">{stat.label}</div>
+                  <div id={stat.id} class="mt-0.5 font-mono text-[14px] font-medium text-ink tabular-nums-strict">
+                    0
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <!-- Platform Character Fit Badges -->
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]" id="rep-platform-fit">
+              <span class="font-mono uppercase text-mute">Fits:</span>
+              <span data-fit-badge="280" class="rounded-[4px] border border-hairline bg-canvas px-2 py-0.5 font-mono text-ink">X 280</span>
+              <span data-fit-badge="2000" class="rounded-[4px] border border-hairline bg-canvas px-2 py-0.5 font-mono text-ink">Discord 2k</span>
+              <span data-fit-badge="2200" class="rounded-[4px] border border-hairline bg-canvas px-2 py-0.5 font-mono text-ink">IG 2.2k</span>
+              <span data-fit-badge="65536" class="rounded-[4px] border border-hairline bg-canvas px-2 py-0.5 font-mono text-ink">WhatsApp 65k</span>
+            </div>
+          </div>
+
+          <!-- Primary Export & Share Actions -->
+          <div class="space-y-3 border-t border-hairline pt-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                id="rep-copy-btn"
+                class="focus-ring inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-sm bg-primary px-4 text-[14px] font-medium text-on-primary transition-opacity hover:opacity-90 sm:flex-none"
+              >
+                <Icon name="copy" class="h-4 w-4" />
+                <span>Copy Output</span>
+              </button>
+
+              <button
+                type="button"
+                id="rep-wa-btn"
+                class="focus-ring inline-flex h-10 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-3 text-[13px] font-medium text-ink transition-colors hover:bg-hairline-soft"
+              >
+                <Icon name="whatsapp" class="h-4 w-4" />
+                <span>WhatsApp</span>
+              </button>
+
+              <button
+                type="button"
+                id="rep-download-btn"
+                class="focus-ring inline-flex h-10 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-3 text-[13px] font-medium text-ink transition-colors hover:bg-hairline-soft"
+              >
+                <Icon name="download" class="h-4 w-4" />
+                <span>.txt</span>
+              </button>
+
+              <button
+                type="button"
+                id="rep-json-btn"
+                class="focus-ring inline-flex h-10 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-3 font-mono text-[12px] font-medium text-ink transition-colors hover:bg-hairline-soft"
+              >
+                JSON
+              </button>
+
+              <button
+                type="button"
+                id="rep-share-link-btn"
+                class="focus-ring inline-flex h-10 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-3 text-[13px] font-medium text-ink transition-colors hover:bg-hairline-soft"
+              >
+                <Icon name="link" class="h-4 w-4" />
+                <span>Share Link</span>
+              </button>
+            </div>
+
+            <!-- Local Recent History -->
+            <div id="rep-history-wrap" hidden class="pt-1">
+              <div class="mb-1.5 flex items-center justify-between">
+                <span class="mono-eyebrow text-mute">Recent Jobs</span>
+                <button
+                  type="button"
+                  id="rep-history-clear"
+                  class="focus-ring rounded-sm px-1.5 py-0.5 text-[11px] text-mute transition-colors hover:text-ink"
+                >
+                  Clear history
+                </button>
+              </div>
+              <div id="rep-history-list" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Advantages Grid -->
+  <section class="border-t border-hairline bg-surface py-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <div class="mb-10 max-w-2xl">
+        <p class="mono-eyebrow mb-2 text-mute">ENGINEERED FOR SPEED</p>
+        <h2 class="text-[28px] leading-9 font-semibold tracking-[-0.03em] text-ink sm:text-[32px] sm:leading-10">
+          Why Real Text Repeater replaces clunky ad-heavy generators
+        </h2>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {[
+          {
+            eyebrow: '01 · ZERO LATENCY',
+            title: 'Instant live rendering',
+            body: 'No extra Generate button clicks. Output updates as you type, while huge 100k–1M payloads safely truncate only the visual preview so your browser never freezes.',
+          },
+          {
+            eyebrow: '02 · EMOJI & UNICODE SAFE',
+            title: 'Grapheme-aware counting',
+            body: 'Uses Intl.Segmenter to count compound emojis accurately alongside UTF-16 length, UTF-8 byte weight, and estimated LLM tokens.',
+          },
+          {
+            eyebrow: '03 · INLINE PIPELINE',
+            title: 'Style before repeating',
+            body: 'Flip text upside down, convert to Bold Sans or Small Caps, apply Zalgo glitch, or inject {i} line numbers without leaving the workspace.',
+          },
+          {
+            eyebrow: '04 · FIT INDICATORS',
+            title: 'Platform limit checks',
+            body: 'See immediately whether your generated output fits inside X/Twitter (280), Discord (2,000), Instagram (2,200), or WhatsApp message limits.',
+          },
+          {
+            eyebrow: '05 · EXPORT & CHAIN',
+            title: 'Copy, JSON, .txt & Share URLs',
+            body: 'Export as plain text, JSON string array, shareable configuration links, WhatsApp direct links, or pipe output straight into our Counter or Inspector.',
+          },
+          {
+            eyebrow: '06 · PRIVATE BY DESIGN',
+            title: 'Zero servers, zero ads',
+            body: 'Every calculation happens inside your browser tab. No sign-ups, no paywalls, no tracking pixels, and no daily word quotas.',
+          },
+        ].map((card) => (
+          <div class="rounded-md border border-hairline bg-canvas p-6">
+            <p class="mono-eyebrow mb-2 text-mute">{card.eyebrow}</p>
+            <h3 class="text-[18px] font-semibold tracking-[-0.02em] text-ink">{card.title}</h3>
+            <p class="mt-2 text-[14px] leading-5 text-body">{card.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="border-t border-hairline bg-canvas py-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <div class="mb-8">
+        <p class="mono-eyebrow mb-2 text-mute">QUESTIONS</p>
+        <h2 class="text-[28px] leading-9 font-semibold tracking-[-0.03em] text-ink">
+          Frequently asked questions
+        </h2>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        {[
+          {
+            q: 'How many times can I repeat text without crashing my tab?',
+            a: 'You can repeat items up to 1,000,000 times (up to 5,000,000 total characters). For massive outputs over 50,000 characters, we keep the preview compact while Copy and Download .txt still give you the complete text.',
+          },
+          {
+            q: 'How do numbered lists and {i} templates work?',
+            a: 'Write “Day {i}: Focus” in the input box or pick a numbering preset in Advanced Options (1., 1), or [001]). Each repetition automatically increments {i} starting from 1.',
+          },
+          {
+            q: 'Can I repeat invisible blank characters for WhatsApp or Instagram?',
+            a: 'Yes! Click “+ Blank [ㅤ]” above the emoji bar or open the Invisible Character tool to copy Hangul Filler (U+3164) or Braille Blank (U+2800) and send it straight to the Repeater.',
+          },
+          {
+            q: 'Is anything I type stored or sent to a server?',
+            a: 'No. Everything runs 100% client-side in JavaScript. Recent job history is saved only in your local browser storage and can be cleared in one click.',
+          },
+        ].map((faq) => (
+          <div class="rounded-md border border-hairline bg-surface p-5">
+            <h3 class="text-[16px] font-semibold tracking-[-0.01em] text-ink">{faq.q}</h3>
+            <p class="mt-2 text-[14px] leading-5 text-body">{faq.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ToolCardsGrid excludeId="repeater" />
 </Layout>
+
+<script>
+  import {
+    analyzeText,
+    copyToClipboard,
+    downloadTextFile,
+    formatBytes,
+    formatNumber,
+    shareNative,
+    shareToWhatsApp,
+    showToast,
+  } from '../lib/text-utils';
+  import {
+    generateRepeatedText,
+    type InlineTransformMode,
+    type NumberingMode,
+    type RepeatConfig,
+    type SeparatorPreset,
+  } from '../lib/repeater';
+  import { setupHandoffBanner, setupSendToMenus } from '../lib/handoff-ui';
+
+  const HISTORY_KEY = 'rtr:repeater-history:v1';
+
+  const inputEl = document.getElementById('rep-input') as HTMLTextAreaElement;
+  const outputEl = document.getElementById('rep-output') as HTMLTextAreaElement;
+  const countEl = document.getElementById('rep-count') as HTMLInputElement;
+  const customSepWrap = document.getElementById('rep-custom-sep-wrap') as HTMLElement;
+  const customSepEl = document.getElementById('rep-custom-sep') as HTMLInputElement;
+  const addNewLineEl = document.getElementById('rep-add-newline') as HTMLInputElement;
+  const addSpaceEl = document.getElementById('rep-add-space') as HTMLInputElement;
+  const trailingSepEl = document.getElementById('rep-trailing-sep') as HTMLInputElement;
+  const transformEl = document.getElementById('rep-transform') as HTMLSelectElement;
+  const numberingEl = document.getElementById('rep-numbering') as HTMLSelectElement;
+  const prefixEl = document.getElementById('rep-prefix') as HTMLInputElement;
+  const suffixEl = document.getElementById('rep-suffix') as HTMLInputElement;
+  const shuffleEl = document.getElementById('rep-shuffle') as HTMLInputElement;
+  const noticeEl = document.getElementById('rep-notice') as HTMLElement;
+  const inputStatsEl = document.getElementById('rep-input-stats') as HTMLElement;
+
+  const statCharsEl = document.getElementById('stat-chars') as HTMLElement;
+  const statWordsEl = document.getElementById('stat-words') as HTMLElement;
+  const statLinesEl = document.getElementById('stat-lines') as HTMLElement;
+  const statBytesEl = document.getElementById('stat-bytes') as HTMLElement;
+  const statTokensEl = document.getElementById('stat-tokens') as HTMLElement;
+
+  const historyWrap = document.getElementById('rep-history-wrap') as HTMLElement;
+  const historyList = document.getElementById('rep-history-list') as HTMLElement;
+
+  const countPills = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-count-pill]'));
+  const sepButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-sep-preset]'));
+  const fitBadges = Array.from(document.querySelectorAll<HTMLElement>('[data-fit-badge]'));
+
+  let activeSepPreset: SeparatorPreset = 'newline';
+  let currentFullOutput = '';
+  let currentDelimiter = '\n';
+
+  function getConfig(): RepeatConfig {
+    return {
+      text: inputEl.value,
+      count: Number(countEl.value) || 1,
+      separatorPreset: activeSepPreset,
+      customSeparator: customSepEl.value,
+      addNewLine: addNewLineEl.checked,
+      addSpace: addSpaceEl.checked,
+      trailingDelimiter: trailingSepEl.checked,
+      prefix: prefixEl.value,
+      suffix: suffixEl.value,
+      numbering: numberingEl.value as NumberingMode,
+      transform: transformEl.value as InlineTransformMode,
+      shuffleLines: shuffleEl.checked,
+    };
+  }
+
+  function syncActiveButtons() {
+    const numCount = Number(countEl.value) || 1;
+    countPills.forEach((btn) => {
+      const active = Number(btn.dataset.countPill) === numCount;
+      btn.setAttribute('aria-pressed', String(active));
+      btn.className = active
+        ? 'focus-ring rounded-sm border border-ink bg-primary px-2.5 py-1 font-mono text-[12px] font-medium text-on-primary transition-colors'
+        : 'focus-ring rounded-sm border border-hairline bg-canvas px-2.5 py-1 font-mono text-[12px] font-medium text-body transition-colors hover:border-ink/25 hover:text-ink';
+    });
+
+    sepButtons.forEach((btn) => {
+      const active = btn.dataset.sepPreset === activeSepPreset;
+      btn.setAttribute('aria-pressed', String(active));
+      btn.className = active
+        ? 'focus-ring rounded-sm border border-ink bg-primary px-3 py-1.5 text-[13px] font-medium text-on-primary transition-colors'
+        : 'focus-ring rounded-sm border border-hairline bg-surface px-3 py-1.5 text-[13px] font-medium text-body transition-colors hover:bg-hairline-soft hover:text-ink';
+    });
+
+    customSepWrap.hidden = activeSepPreset !== 'custom';
+  }
+
+  function updateMetrics(text: string, resultFull: string) {
+    const inStats = analyzeText(text);
+    inputStatsEl.textContent = `Words: ${formatNumber(inStats.words)} · Graphemes: ${formatNumber(inStats.graphemes)} · UTF-16: ${formatNumber(inStats.chars)}`;
+
+    const outChars = resultFull.length;
+    const outTrimmed = resultFull.trim();
+    const outWords = outTrimmed ? outTrimmed.split(/\s+/).length : 0;
+    const outLines = resultFull ? resultFull.split(/\r?\n/).length : 0;
+    const outBytes = new TextEncoder().encode(resultFull).length;
+    const outTokens = outChars > 0 ? Math.max(1, Math.ceil(outChars / 4)) : 0;
+
+    statCharsEl.textContent = formatNumber(outChars);
+    statWordsEl.textContent = formatNumber(outWords);
+    statLinesEl.textContent = formatNumber(outLines);
+    statBytesEl.textContent = formatBytes(outBytes);
+    statTokensEl.textContent = formatNumber(outTokens);
+
+    fitBadges.forEach((badge) => {
+      const limit = Number(badge.dataset.fitBadge);
+      const fits = outChars > 0 && outChars <= limit;
+      badge.className =
+        outChars === 0
+          ? 'rounded-[4px] border border-hairline bg-canvas px-2 py-0.5 font-mono text-mute'
+          : fits
+            ? 'rounded-[4px] border border-link-soft bg-link-soft/35 px-2 py-0.5 font-mono text-link-deep'
+            : 'rounded-[4px] border border-hairline bg-canvas px-2 py-0.5 font-mono text-mute line-through';
+    });
+  }
+
+  function renderOutput() {
+    syncActiveButtons();
+    const cfg = getConfig();
+    const result = generateRepeatedText(cfg);
+    currentFullOutput = result.fullText;
+    currentDelimiter = result.delimiter;
+    outputEl.value = result.previewText;
+
+    if (result.cappedByLength || result.previewTruncated) {
+      const messages: string[] = [];
+      if (result.cappedByLength) {
+        messages.push(
+          `Safety limit: stopped at ${formatNumber(result.actualCount)} repetitions (${formatNumber(result.fullText.length)} chars max) to protect browser memory.`
+        );
+      }
+      if (result.previewTruncated) {
+        messages.push(
+          `Preview shows first 50,000 of ${formatNumber(result.fullText.length)} characters — Copy & .txt download include the entire output.`
+        );
+      }
+      noticeEl.textContent = messages.join(' ');
+      noticeEl.hidden = false;
+    } else {
+      noticeEl.hidden = true;
+      noticeEl.textContent = '';
+    }
+
+    updateMetrics(cfg.text, result.fullText);
+  }
+
+  interface HistoryEntry {
+    text: string;
+    count: number;
+    sep: SeparatorPreset;
+  }
+
+  function loadHistory(): HistoryEntry[] {
+    try {
+      const raw = localStorage.getItem(HISTORY_KEY);
+      return raw ? (JSON.parse(raw) as HistoryEntry[]) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveHistorySnapshot() {
+    const text = inputEl.value.trim();
+    if (!text || text.length > 200) return;
+    const entry: HistoryEntry = {
+      text: inputEl.value,
+      count: Number(countEl.value) || 10,
+      sep: activeSepPreset,
+    };
+    const existing = loadHistory().filter(
+      (h) => !(h.text === entry.text && h.count === entry.count && h.sep === entry.sep)
+    );
+    const updated = [entry, ...existing].slice(0, 4);
+    try {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(updated));
+    } catch {
+      // Ignore quota errors
+    }
+    renderHistory();
+  }
+
+  function renderHistory() {
+    const items = loadHistory();
+    historyList.replaceChildren();
+    if (items.length === 0) {
+      historyWrap.hidden = true;
+      return;
+    }
+    historyWrap.hidden = false;
+    items.forEach((item) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className =
+        'focus-ring max-w-[200px] truncate rounded-sm border border-hairline bg-canvas px-2.5 py-1 text-[12px] text-body transition-colors hover:border-ink/25 hover:text-ink';
+      const labelText = item.text.replace(/\s+/g, ' ').slice(0, 22);
+      btn.textContent = `${labelText}${item.text.length > 22 ? '…' : ''} (${formatNumber(item.count)}×)`;
+      btn.addEventListener('click', () => {
+        inputEl.value = item.text;
+        countEl.value = String(item.count);
+        activeSepPreset = item.sep;
+        renderOutput();
+      });
+      historyList.appendChild(btn);
+    });
+  }
+
+  // Hydrate from URL query params (for shareable links)
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlCount = urlParams.get('count');
+  const urlSep = urlParams.get('sep') as SeparatorPreset | null;
+  if (urlCount) {
+    const parsed = Math.max(1, Math.min(1_000_000, Number(urlCount) || 10));
+    countEl.value = String(parsed);
+  }
+  if (urlSep && ['none', 'newline', 'space', 'comma', 'custom'].includes(urlSep)) {
+    activeSepPreset = urlSep;
+  }
+
+  setupHandoffBanner(
+    (incomingText) => {
+      inputEl.value = incomingText;
+    },
+    () => {
+      inputEl.value = 'Hello!';
+      countEl.value = '10';
+      activeSepPreset = 'newline';
+      renderOutput();
+    }
+  );
+
+  // Listeners for live updates
+  [inputEl, countEl, customSepEl, prefixEl, suffixEl].forEach((el) => {
+    el.addEventListener('input', renderOutput);
+  });
+  [addNewLineEl, addSpaceEl, trailingSepEl, transformEl, numberingEl, shuffleEl].forEach((el) => {
+    el.addEventListener('change', renderOutput);
+  });
+
+  // Insert emoji / blank character at cursor position
+  document.querySelectorAll<HTMLButtonElement>('[data-insert-token]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const raw = btn.dataset.insertToken ?? '';
+      const token = raw === '\\u3164' ? '\u3164' : raw;
+      const start = inputEl.selectionStart ?? inputEl.value.length;
+      const end = inputEl.selectionEnd ?? inputEl.value.length;
+      inputEl.value = inputEl.value.slice(0, start) + token + inputEl.value.slice(end);
+      const nextPos = start + token.length;
+      inputEl.setSelectionRange(nextPos, nextPos);
+      inputEl.focus();
+      renderOutput();
+    });
+  });
+
+  // Smart presets
+  document.querySelectorAll<HTMLButtonElement>('[data-preset-text]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      inputEl.value = btn.dataset.presetText ?? '';
+      countEl.value = btn.dataset.presetCount ?? '10';
+      activeSepPreset = (btn.dataset.presetSep as SeparatorPreset) || 'newline';
+      renderOutput();
+      saveHistorySnapshot();
+    });
+  });
+
+  // Count steppers & pills
+  document.getElementById('rep-dec-btn')?.addEventListener('click', () => {
+    const val = Math.max(1, (Number(countEl.value) || 1) - 1);
+    countEl.value = String(val);
+    renderOutput();
+  });
+
+  document.getElementById('rep-inc-btn')?.addEventListener('click', () => {
+    const val = Math.min(1_000_000, (Number(countEl.value) || 1) + 1);
+    countEl.value = String(val);
+    renderOutput();
+  });
+
+  countPills.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      countEl.value = btn.dataset.countPill ?? '10';
+      renderOutput();
+    });
+  });
+
+  sepButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeSepPreset = (btn.dataset.sepPreset as SeparatorPreset) || 'newline';
+      renderOutput();
+    });
+  });
+
+  document.getElementById('rep-regen-btn')?.addEventListener('click', renderOutput);
+
+  document.getElementById('rep-paste-btn')?.addEventListener('click', async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text) {
+        inputEl.value = text;
+        renderOutput();
+        showToast('Pasted from clipboard');
+      } else {
+        showToast('Clipboard is empty');
+      }
+    } catch {
+      showToast('Press Ctrl+V / ⌘V inside the input box to paste');
+    }
+  });
+
+  document.getElementById('rep-clear-btn')?.addEventListener('click', () => {
+    inputEl.value = '';
+    customSepEl.value = '';
+    prefixEl.value = '';
+    suffixEl.value = '';
+    countEl.value = '10';
+    activeSepPreset = 'newline';
+    addNewLineEl.checked = false;
+    addSpaceEl.checked = false;
+    trailingSepEl.checked = false;
+    transformEl.value = 'none';
+    numberingEl.value = 'none';
+    shuffleEl.checked = false;
+    renderOutput();
+    inputEl.focus();
+  });
+
+  document.getElementById('rep-select-btn')?.addEventListener('click', () => {
+    outputEl.focus();
+    outputEl.select();
+  });
+
+  document.getElementById('rep-copy-btn')?.addEventListener('click', async () => {
+    const ok = await copyToClipboard(currentFullOutput, 'Copied repeated text to clipboard');
+    if (ok) saveHistorySnapshot();
+  });
+
+  document.getElementById('rep-wa-btn')?.addEventListener('click', () => {
+    saveHistorySnapshot();
+    shareToWhatsApp(currentFullOutput);
+  });
+
+  document.getElementById('rep-download-btn')?.addEventListener('click', () => {
+    if (!currentFullOutput) {
+      showToast('Generate some text before downloading');
+      return;
+    }
+    saveHistorySnapshot();
+    downloadTextFile('repeated-text.txt', currentFullOutput);
+  });
+
+  document.getElementById('rep-json-btn')?.addEventListener('click', () => {
+    if (!currentFullOutput) {
+      showToast('Generate some text first');
+      return;
+    }
+    const items = currentDelimiter ? currentFullOutput.split(currentDelimiter) : [currentFullOutput];
+    copyToClipboard(JSON.stringify(items.slice(0, 100_000), null, 2), 'Copied JSON array to clipboard');
+  });
+
+  document.getElementById('rep-share-link-btn')?.addEventListener('click', async () => {
+    const url = new URL(window.location.href);
+    url.searchParams.set('text', inputEl.value.slice(0, 1000));
+    url.searchParams.set('count', countEl.value || '10');
+    url.searchParams.set('sep', activeSepPreset);
+    window.history.replaceState({}, '', url.toString());
+    await shareNative('Real Text Repeater', currentFullOutput.slice(0, 300), url.toString());
+  });
+
+  document.getElementById('rep-history-clear')?.addEventListener('click', () => {
+    localStorage.removeItem(HISTORY_KEY);
+    renderHistory();
+  });
+
+  // Keyboard shortcut: Cmd/Ctrl + Enter copies full output
+  document.addEventListener('keydown', (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+      event.preventDefault();
+      copyToClipboard(currentFullOutput, 'Copied repeated text (shortcut)');
+    }
+  });
+
+  setupSendToMenus(() => currentFullOutput, 'Text Repeater');
+  renderOutput();
+  renderHistory();
+</script>

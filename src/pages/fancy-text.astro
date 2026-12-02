@@ -1,0 +1,331 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import HandoffBanner from '../components/HandoffBanner.astro';
+import Icon from '../components/Icon.astro';
+import ToolCardsGrid from '../components/ToolCardsGrid.astro';
+import { UNICODE_STYLES } from '../lib/unicode-styles';
+import { SITE_META } from '../data/tools';
+
+const CATEGORIES = [
+  { id: 'all', label: 'All Styles' },
+  { id: 'favorites', label: '★ Favorites' },
+  { id: 'serif-sans', label: 'Serif & Sans' },
+  { id: 'script-gothic', label: 'Cursive & Gothic' },
+  { id: 'small', label: 'Small & Tiny' },
+  { id: 'big', label: 'Big & Boxed' },
+  { id: 'decorated', label: 'Decorated' },
+];
+---
+
+<Layout
+  title={`Fancy Text, Small Text & Big Unicode Font Generator — ${SITE_META.name}`}
+  description="Generate 28+ stylish Unicode fonts including Bold, Cursive, Gothic, Small Caps, Superscript, Circled, Squared, Fullwidth, and Strikethrough with instant copy and Repeater handoff."
+  canonicalPath="/fancy-text/"
+>
+  <PageHero
+    eyebrow="UNICODE TYPOGRAPHY & BIG/SMALL TEXT"
+    title="Fancy, small & big Unicode text styles."
+    description="Convert ordinary text into copy-and-paste Unicode styles for bios, posts, Discord channels, and display headings. Star favorites locally and send any style straight to Repeater."
+    compact
+  />
+
+  <section class="py-10 sm:py-12">
+    <div class="mx-auto max-w-[1200px] space-y-6 px-4 sm:px-6">
+      <HandoffBanner />
+
+      <!-- Input Control Bar -->
+      <div class="rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)] sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="fancy-input" class="text-[14px] font-medium text-ink">
+            Type your text to transform across {UNICODE_STYLES.length} styles
+          </label>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              id="fancy-surprise-btn"
+              class="focus-ring inline-flex h-8 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-2.5 text-[12px] font-medium text-ink hover:bg-hairline-soft"
+            >
+              <Icon name="sparkles" class="h-3.5 w-3.5" />
+              <span>Sample phrase</span>
+            </button>
+            <button
+              type="button"
+              id="fancy-clear-btn"
+              class="focus-ring inline-flex h-8 items-center gap-1 rounded-sm border border-hairline bg-surface px-2.5 text-[12px] font-medium text-body hover:bg-hairline-soft hover:text-error"
+            >
+              <Icon name="trash" class="h-3.5 w-3.5" />
+              <span>Clear</span>
+            </button>
+          </div>
+        </div>
+
+        <input
+          id="fancy-input"
+          name="fancy-text-input"
+          type="text"
+          autocomplete="off"
+          value="Real Text Repeater"
+          placeholder="Type something to style across all Unicode fonts…"
+          class="focus-ring mt-2.5 h-11 w-full rounded-sm border border-hairline bg-canvas px-3.5 text-[16px] text-ink placeholder:text-mute"
+        />
+
+        <!-- Filter Bar -->
+        <div class="mt-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div class="flex flex-wrap gap-1.5" role="group" aria-label="Style category filter">
+            {CATEGORIES.map((cat) => (
+              <button
+                type="button"
+                data-fancy-cat={cat.id}
+                aria-pressed={cat.id === 'all' ? 'true' : 'false'}
+                class:list={[
+                  'focus-ring rounded-[64px] border px-3 py-1 text-[12px] font-medium transition-colors',
+                  cat.id === 'all'
+                    ? 'border-ink bg-primary text-on-primary'
+                    : 'border-hairline bg-canvas text-body hover:text-ink',
+                ]}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
+
+          <div class="relative">
+            <label for="fancy-search" class="sr-only">Filter style names</label>
+            <input
+              id="fancy-search"
+              name="style-search"
+              type="search"
+              autocomplete="off"
+              placeholder="Filter styles…"
+              class="focus-ring h-9 w-full rounded-sm border border-hairline bg-canvas px-3 text-[13px] text-ink placeholder:text-mute sm:w-48"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty Favorites Notice -->
+      <div
+        id="fancy-empty"
+        hidden
+        class="rounded-md border border-hairline bg-surface p-8 text-center text-[14px] text-body"
+      >
+        No styles match your current filter. Click the star icon on any style card to save favorites.
+      </div>
+
+      <!-- Style Cards Grid -->
+      <div class="grid gap-3 md:grid-cols-2" id="fancy-grid">
+        {UNICODE_STYLES.map((style) => (
+          <div
+            data-style-card
+            data-style-id={style.id}
+            data-style-cat={style.category}
+            data-style-name={style.name.toLowerCase()}
+            class="flex flex-col justify-between rounded-md border border-hairline bg-surface p-4 shadow-[var(--shadow-whisper)] transition-colors hover:border-ink/25"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="mono-eyebrow text-mute">{style.name}</span>
+              <button
+                type="button"
+                data-fav-btn={style.id}
+                aria-label={`Favorite ${style.name}`}
+                aria-pressed="false"
+                class="focus-ring inline-flex h-7 w-7 items-center justify-center rounded-sm border border-hairline bg-canvas text-mute transition-colors hover:text-ink"
+              >
+                <Icon name="star" class="h-3.5 w-3.5" />
+              </button>
+            </div>
+
+            <div
+              data-style-preview={style.id}
+              translate="no"
+              class="my-3 min-h-[28px] break-words text-[18px] leading-7 text-ink"
+            >
+              {style.transform('Real Text Repeater')}
+            </div>
+
+            <div class="flex items-center justify-end gap-1.5 border-t border-hairline pt-2.5">
+              <button
+                type="button"
+                data-style-send={style.id}
+                class="focus-ring inline-flex h-8 items-center gap-1 rounded-sm border border-hairline bg-canvas px-2.5 text-[12px] font-medium text-ink hover:bg-hairline-soft"
+              >
+                <span>Repeat</span>
+                <Icon name="arrow-right" class="h-3 w-3" />
+              </button>
+              <button
+                type="button"
+                data-style-copy={style.id}
+                class="focus-ring inline-flex h-8 items-center gap-1 rounded-sm bg-primary px-3 text-[12px] font-medium text-on-primary hover:opacity-90"
+              >
+                <Icon name="copy" class="h-3 w-3" />
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ToolCardsGrid excludeId="fancy" />
+</Layout>
+
+<script>
+  import { copyToClipboard, sendToTool, showToast } from '../lib/text-utils';
+  import { UNICODE_STYLES } from '../lib/unicode-styles';
+  import { setupHandoffBanner } from '../lib/handoff-ui';
+
+  const FAV_KEY = 'rtr:fancy-favorites:v1';
+  const SAMPLES = [
+    'Real Text Repeater',
+    'Happy Birthday 2026',
+    'Stay Curious',
+    'Minimalist Typography',
+    'Gaming Tag Pro',
+    'Good Vibes Only',
+  ];
+
+  const styleMap = new Map(UNICODE_STYLES.map((s) => [s.id, s]));
+  const inputEl = document.getElementById('fancy-input') as HTMLInputElement;
+  const searchEl = document.getElementById('fancy-search') as HTMLInputElement;
+  const emptyEl = document.getElementById('fancy-empty') as HTMLElement;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-style-card]'));
+  const catButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-fancy-cat]'));
+
+  let activeCat = 'all';
+  let sampleIdx = 0;
+
+  function loadFavs(): Set<string> {
+    try {
+      const raw = localStorage.getItem(FAV_KEY);
+      return new Set(raw ? (JSON.parse(raw) as string[]) : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  let favorites = loadFavs();
+
+  function saveFavs() {
+    try {
+      localStorage.setItem(FAV_KEY, JSON.stringify(Array.from(favorites)));
+    } catch {
+      // Ignore quota errors
+    }
+  }
+
+  function renderAll() {
+    const rawText = inputEl.value || 'Preview text';
+    const q = searchEl.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const id = card.dataset.styleId ?? '';
+      const cat = card.dataset.styleCat ?? '';
+      const name = card.dataset.styleName ?? '';
+      const styleDef = styleMap.get(id);
+
+      const previewEl = card.querySelector<HTMLElement>(`[data-style-preview="${id}"]`);
+      if (previewEl && styleDef) {
+        previewEl.textContent = styleDef.transform(rawText);
+      }
+
+      const favBtn = card.querySelector<HTMLButtonElement>(`[data-fav-btn="${id}"]`);
+      const isFav = favorites.has(id);
+      if (favBtn) {
+        favBtn.setAttribute('aria-pressed', String(isFav));
+        favBtn.className = isFav
+          ? 'focus-ring inline-flex h-7 w-7 items-center justify-center rounded-sm border border-link-soft bg-link-soft/40 text-link transition-colors'
+          : 'focus-ring inline-flex h-7 w-7 items-center justify-center rounded-sm border border-hairline bg-canvas text-mute transition-colors hover:text-ink';
+      }
+
+      const catMatches =
+        activeCat === 'all' ||
+        (activeCat === 'favorites' && isFav) ||
+        cat === activeCat;
+      const qMatches = !q || name.includes(q);
+      const show = catMatches && qMatches;
+      card.hidden = !show;
+      if (show) visibleCount++;
+    });
+
+    emptyEl.hidden = visibleCount > 0;
+  }
+
+  setupHandoffBanner(
+    (incoming) => {
+      inputEl.value = incoming.slice(0, 200);
+    },
+    () => {
+      inputEl.value = 'Real Text Repeater';
+      renderAll();
+    }
+  );
+
+  inputEl.addEventListener('input', renderAll);
+  searchEl.addEventListener('input', renderAll);
+
+  catButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCat = btn.dataset.fancyCat ?? 'all';
+      catButtons.forEach((other) => {
+        const active = other === btn;
+        other.setAttribute('aria-pressed', String(active));
+        other.className = active
+          ? 'focus-ring rounded-[64px] border border-ink bg-primary px-3 py-1 text-[12px] font-medium text-on-primary transition-colors'
+          : 'focus-ring rounded-[64px] border border-hairline bg-canvas px-3 py-1 text-[12px] font-medium text-body transition-colors hover:text-ink';
+      });
+      renderAll();
+    });
+  });
+
+  document.getElementById('fancy-surprise-btn')?.addEventListener('click', () => {
+    sampleIdx = (sampleIdx + 1) % SAMPLES.length;
+    inputEl.value = SAMPLES[sampleIdx];
+    renderAll();
+  });
+
+  document.getElementById('fancy-clear-btn')?.addEventListener('click', () => {
+    inputEl.value = '';
+    renderAll();
+    inputEl.focus();
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-fav-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.favBtn ?? '';
+      if (favorites.has(id)) {
+        favorites.delete(id);
+        showToast('Removed from favorites');
+      } else {
+        favorites.add(id);
+        showToast('Saved to favorites');
+      }
+      saveFavs();
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-style-copy]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.styleCopy ?? '';
+      const def = styleMap.get(id);
+      if (!def) return;
+      const result = def.transform(inputEl.value || 'Preview text');
+      copyToClipboard(result, `Copied ${def.name}`);
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-style-send]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.styleSend ?? '';
+      const def = styleMap.get(id);
+      if (!def) return;
+      const result = def.transform(inputEl.value || 'Preview text');
+      sendToTool('/', result, def.name);
+    });
+  });
+
+  renderAll();
+</script>

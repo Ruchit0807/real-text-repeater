@@ -1,0 +1,224 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import HandoffBanner from '../components/HandoffBanner.astro';
+import SendToMenu from '../components/SendToMenu.astro';
+import Icon from '../components/Icon.astro';
+import ToolCardsGrid from '../components/ToolCardsGrid.astro';
+import { CASE_OPTIONS } from '../lib/unicode-styles';
+import { SITE_META } from '../data/tools';
+---
+
+<Layout
+  title={`Case Converter — Uppercase, Title Case, camelCase & More | ${SITE_META.name}`}
+  description="Convert text between UPPERCASE, lowercase, Title Case, Sentence case, aLtErNaTiNg, camelCase, PascalCase, snake_case, and kebab-case instantly."
+  canonicalPath="/case-converter/"
+>
+  <PageHero
+    eyebrow="CASE & IDENTIFIER CONVERTER"
+    title="Convert text case and code identifiers instantly."
+    description="12 prose and developer case modes with live preview, one-click apply or copy, and direct handoff to Repeater or Counter."
+    compact
+  />
+
+  <section class="py-10 sm:py-12">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <HandoffBanner />
+
+      <div class="grid gap-6 lg:grid-cols-12">
+        <!-- Input & Active Result -->
+        <div class="space-y-4 rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)] sm:p-6 lg:col-span-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="case-input" class="text-[14px] font-medium text-ink">
+              Input text
+            </label>
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                id="case-paste-btn"
+                class="focus-ring inline-flex h-8 items-center gap-1 rounded-sm border border-hairline bg-surface px-2.5 text-[12px] font-medium text-body hover:bg-hairline-soft hover:text-ink"
+              >
+                <Icon name="paste" class="h-3.5 w-3.5" />
+                <span>Paste</span>
+              </button>
+              <button
+                type="button"
+                id="case-clear-btn"
+                class="focus-ring inline-flex h-8 items-center gap-1 rounded-sm border border-hairline bg-surface px-2.5 text-[12px] font-medium text-body hover:bg-hairline-soft hover:text-error"
+              >
+                <Icon name="trash" class="h-3.5 w-3.5" />
+                <span>Clear</span>
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="case-input"
+            name="case-input"
+            rows="6"
+            autocomplete="off"
+            placeholder="Type or paste a sentence, heading, or variable name…"
+            class="focus-ring w-full rounded-sm border border-hairline bg-canvas px-3 py-2.5 text-[15px] leading-6 text-ink placeholder:text-mute"
+          >real text repeater workspace</textarea>
+
+          <div>
+            <span class="mono-eyebrow mb-2 block text-mute">Select Case Mode</span>
+            <div class="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+              {CASE_OPTIONS.map((opt) => (
+                <button
+                  type="button"
+                  data-case-mode={opt.id}
+                  aria-pressed={opt.id === 'title' ? 'true' : 'false'}
+                  class:list={[
+                    'focus-ring rounded-sm border px-2.5 py-2 text-left text-[12px] font-medium transition-colors',
+                    opt.id === 'title'
+                      ? 'border-ink bg-primary text-on-primary'
+                      : 'border-hairline bg-canvas text-body hover:border-ink/25 hover:text-ink',
+                  ]}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Output Panel -->
+        <div class="flex flex-col justify-between space-y-4 rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)] sm:p-6 lg:col-span-6">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <label for="case-output" class="text-[14px] font-medium text-ink">
+                Converted output
+              </label>
+              <span id="case-stats" class="font-mono text-[12px] text-mute tabular-nums-strict">
+                0 chars · 0 words
+              </span>
+            </div>
+
+            <textarea
+              id="case-output"
+              name="case-output"
+              readonly
+              rows="8"
+              class="focus-ring min-h-[210px] w-full rounded-sm border border-hairline bg-canvas px-3 py-2.5 text-[15px] leading-6 text-ink"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                id="case-copy-btn"
+                class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm bg-primary px-3.5 text-[13px] font-medium text-on-primary hover:opacity-90"
+              >
+                <Icon name="copy" class="h-3.5 w-3.5" />
+                <span>Copy</span>
+              </button>
+              <button
+                type="button"
+                id="case-download-btn"
+                class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-3 text-[13px] font-medium text-ink hover:bg-hairline-soft"
+              >
+                <Icon name="download" class="h-3.5 w-3.5" />
+                <span>.txt</span>
+              </button>
+              <button
+                type="button"
+                id="case-repeat-btn"
+                class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-3 text-[13px] font-medium text-ink hover:bg-hairline-soft"
+              >
+                <span>Repeat this</span>
+                <Icon name="arrow-right" class="h-3.5 w-3.5" />
+              </button>
+            </div>
+            <SendToMenu excludeId="case" buttonLabel="Send to tool" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ToolCardsGrid excludeId="case" />
+</Layout>
+
+<script>
+  import { analyzeText, copyToClipboard, downloadTextFile, formatCount, sendToTool, showToast } from '../lib/text-utils';
+  import { convertCase, type CaseMode } from '../lib/unicode-styles';
+  import { setupHandoffBanner, setupSendToMenus } from '../lib/handoff-ui';
+
+  const inputEl = document.getElementById('case-input') as HTMLTextAreaElement;
+  const outputEl = document.getElementById('case-output') as HTMLTextAreaElement;
+  const statsEl = document.getElementById('case-stats') as HTMLElement;
+  const modeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-case-mode]'));
+
+  let activeMode: CaseMode = 'title';
+
+  function render() {
+    const converted = convertCase(inputEl.value, activeMode);
+    outputEl.value = converted;
+    const stats = analyzeText(converted);
+    statsEl.textContent = `${formatCount(stats.chars, 'char')} · ${formatCount(stats.words, 'word')}`;
+
+    modeButtons.forEach((btn) => {
+      const active = btn.dataset.caseMode === activeMode;
+      btn.setAttribute('aria-pressed', String(active));
+      btn.className = active
+        ? 'focus-ring rounded-sm border border-ink bg-primary px-2.5 py-2 text-left text-[12px] font-medium text-on-primary transition-colors'
+        : 'focus-ring rounded-sm border border-hairline bg-canvas px-2.5 py-2 text-left text-[12px] font-medium text-body transition-colors hover:border-ink/25 hover:text-ink';
+    });
+  }
+
+  setupHandoffBanner(
+    (incoming) => {
+      inputEl.value = incoming;
+    },
+    () => {
+      inputEl.value = 'real text repeater workspace';
+      render();
+    }
+  );
+
+  inputEl.addEventListener('input', render);
+
+  modeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeMode = (btn.dataset.caseMode as CaseMode) || 'title';
+      render();
+    });
+  });
+
+  document.getElementById('case-paste-btn')?.addEventListener('click', async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      if (text) {
+        inputEl.value = text;
+        render();
+        showToast('Pasted from clipboard');
+      }
+    } catch {
+      showToast('Press Ctrl+V / ⌘V inside the input box');
+    }
+  });
+
+  document.getElementById('case-clear-btn')?.addEventListener('click', () => {
+    inputEl.value = '';
+    render();
+    inputEl.focus();
+  });
+
+  document.getElementById('case-copy-btn')?.addEventListener('click', () => {
+    copyToClipboard(outputEl.value, 'Copied converted text');
+  });
+
+  document.getElementById('case-download-btn')?.addEventListener('click', () => {
+    if (!outputEl.value) return;
+    downloadTextFile('case-converted.txt', outputEl.value);
+  });
+
+  document.getElementById('case-repeat-btn')?.addEventListener('click', () => {
+    sendToTool('/', outputEl.value, 'Case Converter');
+  });
+
+  setupSendToMenus(() => outputEl.value, 'Case Converter');
+  render();
+</script>

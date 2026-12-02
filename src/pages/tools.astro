@@ -1,0 +1,133 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { SITE_META, TOOLS } from '../data/tools';
+---
+
+<Layout
+  title={`All Text Tools Directory — ${SITE_META.name}`}
+  description="Browse every client-side text utility on Real Text Repeater: Text Repeater, Invisible Character Generator, Word & Token Counter, Case Converter, Fancy Unicode Styles, Glitch Text, and Browser Notepad."
+  canonicalPath="/tools/"
+>
+  <PageHero
+    eyebrow="TOOLS DIRECTORY"
+    title="All text utilities in one fast toolkit."
+    description="Zero ads, zero sign-ups, and instant cross-tool piping. Press ⌘ K from any page to jump straight to a tool."
+    compact
+  />
+
+  <section class="py-10 sm:py-12">
+    <div class="mx-auto max-w-[1200px] space-y-6 px-4 sm:px-6">
+      <!-- Search & Category Filter -->
+      <div class="flex flex-col justify-between gap-3 rounded-md border border-hairline bg-surface p-4 shadow-[var(--shadow-whisper)] sm:flex-row sm:items-center">
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter tools by category">
+          {[
+            { id: 'all', label: 'All Tools' },
+            { id: 'core', label: 'Core Utilities' },
+            { id: 'styling', label: 'Unicode & Styling' },
+            { id: 'workspace', label: 'Workspace' },
+          ].map((cat) => (
+            <button
+              type="button"
+              data-dir-cat={cat.id}
+              aria-pressed={cat.id === 'all' ? 'true' : 'false'}
+              class:list={[
+                'focus-ring rounded-[64px] border px-3 py-1 text-[12px] font-medium transition-colors',
+                cat.id === 'all'
+                  ? 'border-ink bg-primary text-on-primary'
+                  : 'border-hairline bg-canvas text-body hover:text-ink',
+              ]}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+
+        <div>
+          <label for="dir-search" class="sr-only">Search tools</label>
+          <input
+            id="dir-search"
+            name="directory-search"
+            type="search"
+            autocomplete="off"
+            placeholder="Search tools (e.g. invisible, zalgo)…"
+            class="focus-ring h-9 w-full rounded-sm border border-hairline bg-canvas px-3 text-[13px] text-ink placeholder:text-mute sm:w-64"
+          />
+        </div>
+      </div>
+
+      <div id="dir-empty" hidden class="rounded-md border border-hairline bg-surface p-8 text-center text-[14px] text-body">
+        No matching tools found. Try “repeater”, “blank”, “counter”, or “case”.
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" id="dir-grid">
+        {TOOLS.map((tool) => (
+          <a
+            href={tool.href}
+            data-dir-card
+            data-cat={tool.category}
+            data-search={`${tool.name} ${tool.description} ${tool.keywords.join(' ')}`.toLowerCase()}
+            class="focus-ring group flex flex-col justify-between rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)] transition-colors hover:border-ink/25"
+          >
+            <div>
+              <div class="mb-3 flex items-center justify-between gap-2">
+                <span class="mono-eyebrow text-mute">{tool.eyebrow}</span>
+                <Icon
+                  name="arrow-right"
+                  class="h-4 w-4 text-mute transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-ink"
+                />
+              </div>
+              <h2 class="text-[18px] font-semibold tracking-[-0.02em] text-ink">{tool.name}</h2>
+              <p class="mt-2 text-[14px] leading-5 text-body">{tool.description}</p>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-1 border-t border-hairline pt-3">
+              {tool.keywords.slice(0, 4).map((kw) => (
+                <span class="rounded-[4px] border border-hairline bg-canvas px-2 py-0.5 font-mono text-[11px] text-mute">
+                  {kw}
+                </span>
+              ))}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const searchEl = document.getElementById('dir-search') as HTMLInputElement;
+  const emptyEl = document.getElementById('dir-empty') as HTMLElement;
+  const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-dir-card]'));
+  const catButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-dir-cat]'));
+
+  let activeCat = 'all';
+
+  function filterDir() {
+    const q = searchEl.value.trim().toLowerCase();
+    let count = 0;
+    cards.forEach((card) => {
+      const catMatch = activeCat === 'all' || card.dataset.cat === activeCat;
+      const qMatch = !q || (card.dataset.search ?? '').includes(q);
+      const show = catMatch && qMatch;
+      card.hidden = !show;
+      if (show) count++;
+    });
+    emptyEl.hidden = count > 0;
+  }
+
+  searchEl.addEventListener('input', filterDir);
+  catButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCat = btn.dataset.dirCat ?? 'all';
+      catButtons.forEach((other) => {
+        const active = other === btn;
+        other.setAttribute('aria-pressed', String(active));
+        other.className = active
+          ? 'focus-ring rounded-[64px] border border-ink bg-primary px-3 py-1 text-[12px] font-medium text-on-primary transition-colors'
+          : 'focus-ring rounded-[64px] border border-hairline bg-canvas px-3 py-1 text-[12px] font-medium text-body transition-colors hover:text-ink';
+      });
+      filterDir();
+    });
+  });
+</script>

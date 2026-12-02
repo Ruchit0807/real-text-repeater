@@ -1,0 +1,77 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import ToolCardsGrid from '../components/ToolCardsGrid.astro';
+import Icon from '../components/Icon.astro';
+import { SITE_META } from '../data/tools';
+---
+
+<Layout
+  title={`404 — Page Not Found | ${SITE_META.name}`}
+  description="The page you requested could not be found on Real Text Repeater. Jump back to Text Repeater or browse all 8 browser-based text utilities."
+  noindex
+>
+  <PageHero
+    eyebrow="ERROR 404 · NOT FOUND"
+    title="This page doesn’t exist."
+    description="The URL you opened may have moved, been mistyped, or never existed. All 8 client-side text tools are still one click away."
+    compact
+  >
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <a
+        href="/"
+        class="focus-ring inline-flex h-10 items-center gap-2 rounded-pill bg-primary px-5 text-[14px] font-medium text-on-primary transition-opacity hover:opacity-90"
+      >
+        <span>Back to Text Repeater</span>
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </a>
+      <a
+        href="/tools/"
+        class="focus-ring inline-flex h-10 items-center rounded-pill border border-hairline bg-surface px-5 text-[14px] font-medium text-ink transition-colors hover:bg-hairline-soft"
+      >
+        All Tools Directory
+      </a>
+      <button
+        type="button"
+        data-cmdk-trigger
+        class="focus-ring inline-flex h-10 items-center gap-2 rounded-pill border border-hairline bg-surface px-4 text-[14px] font-medium text-body transition-colors hover:bg-hairline-soft hover:text-ink"
+      >
+        <Icon name="search" class="h-4 w-4" />
+        <span>Search Tools (⌘ K)</span>
+      </button>
+    </div>
+  </PageHero>
+
+  <section class="py-10">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <div class="rounded-md border border-hairline bg-surface p-6 shadow-[var(--shadow-whisper)]">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="mono-eyebrow text-mute">DIAGNOSTICS</p>
+            <p class="mt-1 text-[14px] text-body">
+              Requested path:
+              <code id="error-404-path" class="ml-1 rounded-[4px] border border-hairline bg-canvas px-2 py-0.5 font-mono text-[13px] text-ink">
+                /404
+              </code>
+            </p>
+          </div>
+          <a
+            href="/contact/"
+            class="focus-ring text-[13px] font-medium text-link hover:underline"
+          >
+            Report a broken link →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ToolCardsGrid heading="Jump straight to a tool" eyebrow="RECOVERY" />
+</Layout>
+
+<script>
+  const pathEl = document.getElementById('error-404-path');
+  if (pathEl && window.location.pathname) {
+    pathEl.textContent = window.location.pathname;
+  }
+</script>

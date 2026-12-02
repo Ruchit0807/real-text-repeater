@@ -1,0 +1,149 @@
+---
+import Icon from './Icon.astro';
+import { TOOLS } from '../data/tools';
+---
+
+<dialog
+  id="cmdk-dialog"
+  aria-labelledby="cmdk-title"
+  class="m-auto w-[min(92vw,580px)] rounded-md border border-hairline bg-surface p-0 text-ink shadow-[var(--shadow-floating)] backdrop:bg-ink/25 backdrop:backdrop-blur-[2px]"
+>
+  <div class="flex flex-col overscroll-contain">
+    <div class="flex items-center gap-3 border-b border-hairline px-4 py-3">
+      <Icon name="search" class="h-4 w-4 shrink-0 text-mute" />
+      <label for="cmdk-input" id="cmdk-title" class="sr-only">
+        Search tools and actions
+      </label>
+      <input
+        id="cmdk-input"
+        name="cmdk-search"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Jump to tool or quick action…"
+        class="focus-ring w-full rounded-sm bg-transparent px-1.5 py-1 text-[14px] text-ink placeholder:text-mute"
+      />
+      <button
+        type="button"
+        id="cmdk-close"
+        aria-label="Close command palette"
+        class="focus-ring inline-flex h-7 items-center rounded-sm border border-hairline bg-canvas px-2 font-mono text-[11px] text-mute transition-colors hover:text-ink"
+      >
+        Esc
+      </button>
+    </div>
+
+    <div class="max-h-[380px] overflow-y-auto overscroll-contain p-2" id="cmdk-list" role="listbox" aria-label="Available tools">
+      <div class="px-2 py-1.5">
+        <span class="mono-eyebrow text-mute">Tools</span>
+      </div>
+      {TOOLS.map((tool) => (
+        <a
+          href={tool.href}
+          data-cmdk-item
+          data-search={`${tool.name} ${tool.shortName} ${tool.description} ${tool.keywords.join(' ')}`.toLowerCase()}
+          class="focus-ring group flex items-center justify-between gap-3 rounded-sm px-3 py-2.5 text-[14px] transition-colors duration-150 hover:bg-hairline-soft"
+        >
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-medium text-ink">{tool.name}</span>
+              <span class="rounded-[4px] border border-hairline bg-canvas px-1.5 py-0.5 font-mono text-[10px] uppercase text-mute">
+                {tool.eyebrow}
+              </span>
+            </div>
+            <p class="truncate text-[12px] text-mute">{tool.description}</p>
+          </div>
+          <Icon name="arrow-right" class="h-4 w-4 shrink-0 text-mute transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-ink" />
+        </a>
+      ))}
+
+      <div id="cmdk-empty" hidden class="px-4 py-8 text-center text-[13px] text-mute">
+        No matching tools found. Try “repeater”, “invisible”, “counter”, or “zalgo”.
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between border-t border-hairline bg-canvas px-4 py-2 text-[12px] text-mute">
+      <span>Select a tool to switch instantly</span>
+      <span class="font-mono text-[11px]" translate="no">realtextrepeater.com</span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('cmdk-dialog') as HTMLDialogElement | null;
+  const input = document.getElementById('cmdk-input') as HTMLInputElement | null;
+  const closeBtn = document.getElementById('cmdk-close');
+  const emptyState = document.getElementById('cmdk-empty');
+  const items = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-cmdk-item]'));
+  const triggers = document.querySelectorAll('[data-cmdk-trigger]');
+
+  let lastTrigger: HTMLElement | null = null;
+
+  function openPalette(trigger?: HTMLElement | null) {
+    if (!dialog || !input) return;
+    lastTrigger = trigger ?? (document.activeElement as HTMLElement | null);
+    input.value = '';
+    filterItems('');
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+    input.focus();
+  }
+
+  function closePalette() {
+    if (!dialog) return;
+    if (dialog.open) {
+      dialog.close();
+      lastTrigger?.focus();
+    }
+  }
+
+  function filterItems(query: string) {
+    const q = query.trim().toLowerCase();
+    let visibleCount = 0;
+    for (const item of items) {
+      const haystack = item.dataset.search ?? '';
+      const matches = !q || haystack.includes(q);
+      item.hidden = !matches;
+      if (matches) visibleCount++;
+    }
+    if (emptyState) {
+      emptyState.hidden = visibleCount > 0;
+    }
+  }
+
+  triggers.forEach((btn) => {
+    btn.addEventListener('click', () => openPalette(btn as HTMLElement));
+  });
+
+  closeBtn?.addEventListener('click', closePalette);
+
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) {
+      closePalette();
+    }
+  });
+
+  input?.addEventListener('input', () => filterItems(input.value));
+
+  input?.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      const firstVisible = items.find((item) => !item.hidden);
+      if (firstVisible) {
+        event.preventDefault();
+        window.location.href = firstVisible.href;
+      }
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      if (dialog?.open) {
+        closePalette();
+      } else {
+        openPalette();
+      }
+    }
+  });
+</script>

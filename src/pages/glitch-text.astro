@@ -1,0 +1,273 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import HandoffBanner from '../components/HandoffBanner.astro';
+import SendToMenu from '../components/SendToMenu.astro';
+import Icon from '../components/Icon.astro';
+import ToolCardsGrid from '../components/ToolCardsGrid.astro';
+import { SITE_META } from '../data/tools';
+---
+
+<Layout
+  title={`Glitch & Zalgo Text Generator & Cleaner — ${SITE_META.name}`}
+  description="Create creepy Zalgo glitch text with adjustable intensity above, through, and below letters—or strip combining diacritics cleanly with one click."
+  canonicalPath="/glitch-text/"
+>
+  <PageHero
+    eyebrow="COMBINING MARKS & CLEANER"
+    title="Glitch & Zalgo text generator and cleaner."
+    description="Dial in Zalgo distortion intensity across top, middle, and bottom diacritics, shuffle patterns, or unglitch corrupted text back to clean ASCII/Unicode."
+    compact
+  />
+
+  <section class="py-10 sm:py-12">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <HandoffBanner />
+
+      <div class="grid gap-6 lg:grid-cols-12">
+        <div class="space-y-5 rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)] sm:p-6 lg:col-span-5">
+          <div>
+            <div class="mb-2 flex items-center justify-between">
+              <label for="zg-input" class="text-[14px] font-medium text-ink">
+                Input text
+              </label>
+              <button
+                type="button"
+                id="zg-clear-btn"
+                class="focus-ring inline-flex h-7 items-center rounded-sm border border-hairline bg-surface px-2 text-[12px] text-body hover:text-error"
+              >
+                Clear
+              </button>
+            </div>
+            <textarea
+              id="zg-input"
+              name="zalgo-input"
+              rows="5"
+              autocomplete="off"
+              placeholder="Enter text to glitch or paste Zalgo text to unglitch…"
+              class="focus-ring w-full rounded-sm border border-hairline bg-canvas px-3 py-2 text-[15px] text-ink placeholder:text-mute"
+            >System Online</textarea>
+          </div>
+
+          <!-- Intensity Presets & Slider -->
+          <div class="space-y-2.5 border-t border-hairline pt-4">
+            <div class="flex items-center justify-between">
+              <label for="zg-intensity" class="text-[13px] font-medium text-ink">
+                Glitch intensity
+              </label>
+              <span id="zg-intensity-label" class="font-mono text-[12px] text-mute tabular-nums-strict">
+                Level 4 / 15
+              </span>
+            </div>
+
+            <input
+              id="zg-intensity"
+              name="zalgo-intensity"
+              type="range"
+              min="1"
+              max="15"
+              value="4"
+              class="w-full accent-primary"
+            />
+
+            <div class="flex flex-wrap gap-1.5">
+              {[
+                { label: 'Mini', val: 2 },
+                { label: 'Normal', val: 5 },
+                { label: 'Crazy', val: 11 },
+                { label: 'Max', val: 15 },
+              ].map((p) => (
+                <button
+                  type="button"
+                  data-zg-preset={p.val}
+                  class="focus-ring rounded-sm border border-hairline bg-canvas px-2.5 py-1 text-[12px] font-medium text-body hover:border-ink/25 hover:text-ink"
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <!-- Mark Placement -->
+          <div class="space-y-2 border-t border-hairline pt-4">
+            <span class="mono-eyebrow block text-mute">Mark Placement</span>
+            <div class="flex flex-wrap gap-4">
+              <label class="inline-flex cursor-pointer items-center gap-2 text-[13px] text-body select-none">
+                <input type="checkbox" id="zg-up" checked class="h-4 w-4 rounded-[4px] accent-primary" />
+                <span>Above</span>
+              </label>
+              <label class="inline-flex cursor-pointer items-center gap-2 text-[13px] text-body select-none">
+                <input type="checkbox" id="zg-mid" class="h-4 w-4 rounded-[4px] accent-primary" />
+                <span>Middle</span>
+              </label>
+              <label class="inline-flex cursor-pointer items-center gap-2 text-[13px] text-body select-none">
+                <input type="checkbox" id="zg-down" checked class="h-4 w-4 rounded-[4px] accent-primary" />
+                <span>Below</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 border-t border-hairline pt-4">
+            <button
+              type="button"
+              id="zg-shuffle-btn"
+              class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-3 text-[13px] font-medium text-ink hover:bg-hairline-soft"
+            >
+              <Icon name="shuffle" class="h-3.5 w-3.5" />
+              <span>Shuffle Style</span>
+            </button>
+            <button
+              type="button"
+              id="zg-unglitch-btn"
+              class="focus-ring inline-flex h-9 items-center rounded-sm border border-hairline bg-canvas px-3 text-[13px] font-medium text-ink hover:bg-hairline-soft"
+            >
+              Unglitch (Strip Marks)
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between space-y-4 rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)] sm:p-6 lg:col-span-7">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <label for="zg-output" class="text-[14px] font-medium text-ink">
+                Output preview
+              </label>
+              <span id="zg-mode-tag" class="mono-eyebrow text-mute">GLITCH ACTIVE</span>
+            </div>
+
+            <textarea
+              id="zg-output"
+              name="zalgo-output"
+              readonly
+              rows="11"
+              class="focus-ring min-h-[280px] w-full rounded-sm border border-hairline bg-canvas px-4 py-6 text-[18px] leading-10 text-ink"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                id="zg-copy-btn"
+                class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm bg-primary px-3.5 text-[13px] font-medium text-on-primary hover:opacity-90"
+              >
+                <Icon name="copy" class="h-3.5 w-3.5" />
+                <span>Copy</span>
+              </button>
+              <button
+                type="button"
+                id="zg-repeat-btn"
+                class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-3 text-[13px] font-medium text-ink hover:bg-hairline-soft"
+              >
+                <span>Repeat this</span>
+                <Icon name="arrow-right" class="h-3.5 w-3.5" />
+              </button>
+            </div>
+            <SendToMenu excludeId="glitch" buttonLabel="Send to tool" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ToolCardsGrid excludeId="glitch" />
+</Layout>
+
+<script>
+  import { copyToClipboard, sendToTool, showToast } from '../lib/text-utils';
+  import { generateZalgo, unglitchText } from '../lib/unicode-styles';
+  import { setupHandoffBanner, setupSendToMenus } from '../lib/handoff-ui';
+
+  const inputEl = document.getElementById('zg-input') as HTMLTextAreaElement;
+  const outputEl = document.getElementById('zg-output') as HTMLTextAreaElement;
+  const intensityEl = document.getElementById('zg-intensity') as HTMLInputElement;
+  const intensityLabel = document.getElementById('zg-intensity-label') as HTMLElement;
+  const upEl = document.getElementById('zg-up') as HTMLInputElement;
+  const midEl = document.getElementById('zg-mid') as HTMLInputElement;
+  const downEl = document.getElementById('zg-down') as HTMLInputElement;
+  const modeTag = document.getElementById('zg-mode-tag') as HTMLElement;
+
+  let seed = 101;
+  let unglitchMode = false;
+
+  function render() {
+    const intensity = Number(intensityEl.value) || 4;
+    intensityLabel.textContent = `Level ${intensity} / 15`;
+
+    if (unglitchMode) {
+      modeTag.textContent = 'UNGLITCHED CLEAN TEXT';
+      outputEl.value = unglitchText(inputEl.value);
+    } else {
+      modeTag.textContent = 'GLITCH ACTIVE';
+      outputEl.value = generateZalgo(inputEl.value, {
+        intensity,
+        above: upEl.checked,
+        middle: midEl.checked,
+        below: downEl.checked,
+        seed,
+      });
+    }
+  }
+
+  setupHandoffBanner(
+    (incoming) => {
+      inputEl.value = incoming;
+    },
+    () => {
+      inputEl.value = 'System Online';
+      unglitchMode = false;
+      render();
+    }
+  );
+
+  [inputEl, intensityEl].forEach((el) =>
+    el.addEventListener('input', () => {
+      unglitchMode = false;
+      render();
+    })
+  );
+
+  [upEl, midEl, downEl].forEach((el) =>
+    el.addEventListener('change', () => {
+      unglitchMode = false;
+      render();
+    })
+  );
+
+  document.querySelectorAll<HTMLButtonElement>('[data-zg-preset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      unglitchMode = false;
+      intensityEl.value = btn.dataset.zgPreset ?? '4';
+      render();
+    });
+  });
+
+  document.getElementById('zg-shuffle-btn')?.addEventListener('click', () => {
+    unglitchMode = false;
+    seed = Math.floor(Math.random() * 100_000) + 1;
+    render();
+  });
+
+  document.getElementById('zg-unglitch-btn')?.addEventListener('click', () => {
+    unglitchMode = true;
+    render();
+    showToast('Stripped combining marks');
+  });
+
+  document.getElementById('zg-clear-btn')?.addEventListener('click', () => {
+    inputEl.value = '';
+    render();
+    inputEl.focus();
+  });
+
+  document.getElementById('zg-copy-btn')?.addEventListener('click', () => {
+    copyToClipboard(outputEl.value, 'Copied output to clipboard');
+  });
+
+  document.getElementById('zg-repeat-btn')?.addEventListener('click', () => {
+    sendToTool('/', outputEl.value, 'Glitch / Zalgo');
+  });
+
+  setupSendToMenus(() => outputEl.value, 'Glitch / Zalgo');
+  render();
+</script>

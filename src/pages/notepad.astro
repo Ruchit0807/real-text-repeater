@@ -1,0 +1,300 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import HandoffBanner from '../components/HandoffBanner.astro';
+import SendToMenu from '../components/SendToMenu.astro';
+import Icon from '../components/Icon.astro';
+import ToolCardsGrid from '../components/ToolCardsGrid.astro';
+import { SITE_META } from '../data/tools';
+---
+
+<Layout
+  title={`Browser Notepad — Local Autosave Scratchpad | ${SITE_META.name}`}
+  description="Distraction-free multi-tab browser notepad with instant localStorage autosave, word/character/token counters, print/PDF support, and .txt / .md download."
+  canonicalPath="/notepad/"
+>
+  <PageHero
+    eyebrow="LOCAL SCRATCHPAD"
+    title="Private multi-tab browser notepad."
+    description="Draft lists, store repeated snippets, or write notes locally in your browser with automatic tab persistence and instant export—no account required."
+    compact
+  />
+
+  <section class="py-10 sm:py-12">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <HandoffBanner />
+
+      <div class="rounded-md border border-hairline bg-surface shadow-[var(--shadow-whisper)]">
+        <!-- Tabs Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hairline bg-canvas px-4 py-2.5">
+          <div class="flex flex-wrap items-center gap-1.5" id="pad-tabs" role="tablist" aria-label="Note tabs"></div>
+
+          <div class="flex items-center gap-2">
+            <span id="pad-save-status" class="font-mono text-[11px] text-mute" aria-live="polite">
+              Saved locally
+            </span>
+            <button
+              type="button"
+              id="pad-new-btn"
+              class="focus-ring inline-flex h-8 items-center gap-1 rounded-sm border border-hairline bg-surface px-2.5 text-[12px] font-medium text-ink hover:bg-hairline-soft"
+            >
+              <Icon name="plus" class="h-3.5 w-3.5" />
+              <span>New Pad</span>
+            </button>
+            <button
+              type="button"
+              id="pad-del-btn"
+              class="focus-ring inline-flex h-8 items-center gap-1 rounded-sm border border-hairline bg-surface px-2.5 text-[12px] font-medium text-body hover:text-error"
+            >
+              <Icon name="trash" class="h-3.5 w-3.5" />
+              <span>Delete</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Title + Editor -->
+        <div class="p-4 sm:p-6">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <label for="pad-title" class="sr-only">Note title</label>
+            <input
+              id="pad-title"
+              name="note-title"
+              type="text"
+              autocomplete="off"
+              placeholder="Note title…"
+              class="focus-ring h-9 w-full max-w-sm rounded-sm border border-hairline bg-canvas px-3 text-[14px] font-medium text-ink placeholder:text-mute"
+            />
+            <span id="pad-stats" class="font-mono text-[12px] text-mute tabular-nums-strict">
+              0 words · 0 chars · 0 tokens
+            </span>
+          </div>
+
+          <label for="pad-editor" class="sr-only">Note content</label>
+          <textarea
+            id="pad-editor"
+            name="note-content"
+            rows="16"
+            autocomplete="off"
+            placeholder="Write anything here… Your notes automatically save in this browser."
+            class="focus-ring min-h-[380px] w-full resize-y rounded-sm border border-hairline bg-canvas p-4 text-[15px] leading-6 text-ink placeholder:text-mute"
+          ></textarea>
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-hairline bg-canvas px-4 py-3 sm:px-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="pad-copy-btn"
+              class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm bg-primary px-3.5 text-[13px] font-medium text-on-primary hover:opacity-90"
+            >
+              <Icon name="copy" class="h-3.5 w-3.5" />
+              <span>Copy</span>
+            </button>
+            <button
+              type="button"
+              id="pad-txt-btn"
+              class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-3 text-[13px] font-medium text-ink hover:bg-hairline-soft"
+            >
+              <Icon name="download" class="h-3.5 w-3.5" />
+              <span>.txt</span>
+            </button>
+            <button
+              type="button"
+              id="pad-md-btn"
+              class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-3 text-[13px] font-medium text-ink hover:bg-hairline-soft"
+            >
+              <Icon name="download" class="h-3.5 w-3.5" />
+              <span>.md</span>
+            </button>
+            <button
+              type="button"
+              id="pad-print-btn"
+              class="focus-ring inline-flex h-9 items-center rounded-sm border border-hairline bg-surface px-3 text-[13px] font-medium text-ink hover:bg-hairline-soft"
+            >
+              Print / PDF
+            </button>
+          </div>
+          <SendToMenu excludeId="notepad" buttonLabel="Send to tool" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ToolCardsGrid excludeId="notepad" />
+</Layout>
+
+<script>
+  import { analyzeText, copyToClipboard, downloadTextFile, formatCount, showToast } from '../lib/text-utils';
+  import { setupHandoffBanner, setupSendToMenus } from '../lib/handoff-ui';
+
+  interface PadItem {
+    id: string;
+    title: string;
+    content: string;
+  }
+
+  const STORAGE_KEY = 'rtr:notepad:v1';
+  const tabsEl = document.getElementById('pad-tabs') as HTMLElement;
+  const titleEl = document.getElementById('pad-title') as HTMLInputElement;
+  const editorEl = document.getElementById('pad-editor') as HTMLTextAreaElement;
+  const statsEl = document.getElementById('pad-stats') as HTMLElement;
+  const statusEl = document.getElementById('pad-save-status') as HTMLElement;
+
+  let pads: PadItem[] = [];
+  let activeId = '';
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as { pads: PadItem[]; activeId: string };
+        if (Array.isArray(parsed.pads) && parsed.pads.length > 0) {
+          pads = parsed.pads;
+          activeId = parsed.activeId || pads[0].id;
+          return;
+        }
+      }
+    } catch {
+      // Fallback
+    }
+    pads = [{ id: 'pad-1', title: 'Scratchpad 1', content: '' }];
+    activeId = 'pad-1';
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ pads, activeId }));
+      statusEl.textContent = 'Saved locally';
+    } catch {
+      statusEl.textContent = 'Storage full';
+    }
+  }
+
+  function activePad(): PadItem {
+    return pads.find((p) => p.id === activeId) ?? pads[0];
+  }
+
+  function updateStats() {
+    const s = analyzeText(editorEl.value);
+    statsEl.textContent = `${formatCount(s.words, 'word')} · ${formatCount(s.chars, 'char')} · ${formatCount(s.tokensEst, 'token')}`;
+  }
+
+  function renderTabs() {
+    tabsEl.replaceChildren();
+    pads.forEach((pad) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('role', 'tab');
+      const isActive = pad.id === activeId;
+      btn.setAttribute('aria-selected', String(isActive));
+      btn.className = isActive
+        ? 'focus-ring rounded-sm border border-ink bg-primary px-3 py-1 text-[12px] font-medium text-on-primary'
+        : 'focus-ring rounded-sm border border-hairline bg-surface px-3 py-1 text-[12px] font-medium text-body hover:text-ink';
+      btn.textContent = pad.title || 'Untitled';
+      btn.addEventListener('click', () => {
+        activeId = pad.id;
+        syncFields();
+        renderTabs();
+        saveState();
+      });
+      tabsEl.appendChild(btn);
+    });
+  }
+
+  function syncFields() {
+    const pad = activePad();
+    titleEl.value = pad.title;
+    editorEl.value = pad.content;
+    updateStats();
+  }
+
+  loadState();
+
+  setupHandoffBanner(
+    (incoming) => {
+      const newPad: PadItem = {
+        id: `pad-${Date.now()}`,
+        title: `Import (${pads.length + 1})`,
+        content: incoming,
+      };
+      pads.push(newPad);
+      activeId = newPad.id;
+      saveState();
+    },
+    () => {
+      editorEl.value = '';
+      activePad().content = '';
+      saveState();
+      updateStats();
+    }
+  );
+
+  syncFields();
+  renderTabs();
+
+  titleEl.addEventListener('input', () => {
+    activePad().title = titleEl.value;
+    renderTabs();
+    saveState();
+  });
+
+  editorEl.addEventListener('input', () => {
+    activePad().content = editorEl.value;
+    updateStats();
+    saveState();
+  });
+
+  document.getElementById('pad-new-btn')?.addEventListener('click', () => {
+    const nextNum = pads.length + 1;
+    const next: PadItem = {
+      id: `pad-${Date.now()}`,
+      title: `Scratchpad ${nextNum}`,
+      content: '',
+    };
+    pads.push(next);
+    activeId = next.id;
+    syncFields();
+    renderTabs();
+    saveState();
+    editorEl.focus();
+  });
+
+  document.getElementById('pad-del-btn')?.addEventListener('click', () => {
+    if (pads.length <= 1) {
+      activePad().content = '';
+      activePad().title = 'Scratchpad 1';
+      syncFields();
+      renderTabs();
+      saveState();
+      showToast('Cleared active scratchpad');
+      return;
+    }
+    pads = pads.filter((p) => p.id !== activeId);
+    activeId = pads[0].id;
+    syncFields();
+    renderTabs();
+    saveState();
+    showToast('Deleted tab');
+  });
+
+  document.getElementById('pad-copy-btn')?.addEventListener('click', () => {
+    copyToClipboard(editorEl.value, 'Copied note to clipboard');
+  });
+
+  document.getElementById('pad-txt-btn')?.addEventListener('click', () => {
+    const slug = (activePad().title || 'note').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    downloadTextFile(`${slug}.txt`, editorEl.value);
+  });
+
+  document.getElementById('pad-md-btn')?.addEventListener('click', () => {
+    const slug = (activePad().title || 'note').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    downloadTextFile(`${slug}.md`, editorEl.value, 'text/markdown;charset=utf-8');
+  });
+
+  document.getElementById('pad-print-btn')?.addEventListener('click', () => {
+    window.print();
+  });
+
+  setupSendToMenus(() => editorEl.value, 'Browser Notepad');
+</script>

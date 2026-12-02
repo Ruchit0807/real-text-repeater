@@ -1,0 +1,315 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import HandoffBanner from '../components/HandoffBanner.astro';
+import SendToMenu from '../components/SendToMenu.astro';
+import Icon from '../components/Icon.astro';
+import ToolCardsGrid from '../components/ToolCardsGrid.astro';
+import { PLATFORM_LIMITS } from '../lib/text-utils';
+import { SITE_META } from '../data/tools';
+---
+
+<Layout
+  title={`Word, Character, Grapheme & Token Counter — ${SITE_META.name}`}
+  description="Real-time word counter, UTF-16 character counter, emoji grapheme counter, reading/speaking time, LLM token estimator, keyword density, and social platform fit indicators."
+  canonicalPath="/counter/"
+>
+  <PageHero
+    eyebrow="REAL-TIME TEXT METRICS"
+    title="Word, character, grapheme & LLM token counter."
+    description="Measure words, characters (with and without spaces), emoji-safe graphemes, sentences, reading time, estimated AI tokens, and social platform character limits in real time."
+    compact
+  />
+
+  <section class="py-10 sm:py-12">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <HandoffBanner />
+
+      <div class="grid gap-6 lg:grid-cols-12">
+        <!-- Left: Text Input & Cleanup -->
+        <div class="flex flex-col justify-between space-y-4 rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)] sm:p-6 lg:col-span-7">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="cnt-input" class="text-[14px] font-medium text-ink">
+                Text to analyze
+              </label>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  id="cnt-paste-btn"
+                  class="focus-ring inline-flex h-8 items-center gap-1 rounded-sm border border-hairline bg-surface px-2.5 text-[12px] font-medium text-body hover:bg-hairline-soft hover:text-ink"
+                >
+                  <Icon name="paste" class="h-3.5 w-3.5" />
+                  <span>Paste</span>
+                </button>
+                <button
+                  type="button"
+                  id="cnt-trim-btn"
+                  class="focus-ring inline-flex h-8 items-center rounded-sm border border-hairline bg-surface px-2.5 text-[12px] font-medium text-body hover:bg-hairline-soft hover:text-ink"
+                >
+                  Clean spaces
+                </button>
+                <button
+                  type="button"
+                  id="cnt-clear-btn"
+                  class="focus-ring inline-flex h-8 items-center gap-1 rounded-sm border border-hairline bg-surface px-2.5 text-[12px] font-medium text-body hover:bg-hairline-soft hover:text-error"
+                >
+                  <Icon name="trash" class="h-3.5 w-3.5" />
+                  <span>Clear</span>
+                </button>
+              </div>
+            </div>
+
+            <textarea
+              id="cnt-input"
+              name="counter-input"
+              rows="14"
+              autocomplete="off"
+              placeholder="Start typing or paste text here to measure words, characters, emojis, reading time, and tokens…"
+              class="focus-ring min-h-[340px] w-full resize-y rounded-sm border border-hairline bg-canvas px-3.5 py-3 text-[15px] leading-6 text-ink placeholder:text-mute"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                id="cnt-copy-btn"
+                class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm bg-primary px-3.5 text-[13px] font-medium text-on-primary hover:opacity-90"
+              >
+                <Icon name="copy" class="h-3.5 w-3.5" />
+                <span>Copy</span>
+              </button>
+              <button
+                type="button"
+                id="cnt-download-btn"
+                class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-3 text-[13px] font-medium text-ink hover:bg-hairline-soft"
+              >
+                <Icon name="download" class="h-3.5 w-3.5" />
+                <span>.txt</span>
+              </button>
+              <button
+                type="button"
+                id="cnt-repeat-btn"
+                class="focus-ring inline-flex h-9 items-center gap-1.5 rounded-sm border border-hairline bg-surface px-3 text-[13px] font-medium text-ink hover:bg-hairline-soft"
+              >
+                <span>Repeat this</span>
+                <Icon name="arrow-right" class="h-3.5 w-3.5" />
+              </button>
+            </div>
+            <SendToMenu excludeId="counter" buttonLabel="Send to tool" />
+          </div>
+        </div>
+
+        <!-- Right: Metrics & Platform Limits -->
+        <div class="space-y-5 lg:col-span-5">
+          <div class="rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)]">
+            <h2 class="mono-eyebrow mb-3 text-mute">Live Breakdown</h2>
+            <div class="grid grid-cols-2 gap-2.5">
+              {[
+                { id: 'm-words', label: 'Words' },
+                { id: 'm-chars', label: 'Characters' },
+                { id: 'm-no-spaces', label: 'No Spaces' },
+                { id: 'm-graphemes', label: 'Graphemes' },
+                { id: 'm-sentences', label: 'Sentences' },
+                { id: 'm-paragraphs', label: 'Paragraphs' },
+                { id: 'm-lines', label: 'Lines' },
+                { id: 'm-tokens', label: 'Tokens (Est.)' },
+                { id: 'm-read', label: 'Read (200 WPM)' },
+                { id: 'm-speak', label: 'Speak (130 WPM)' },
+                { id: 'm-pages', label: 'Pages (Single / Dbl)' },
+                { id: 'm-bytes', label: 'UTF-8 Size' },
+              ].map((m) => (
+                <div class="rounded-sm border border-hairline bg-canvas px-3 py-2.5">
+                  <div class="font-mono text-[10px] uppercase text-mute">{m.label}</div>
+                  <div id={m.id} class="mt-0.5 font-mono text-[17px] font-semibold text-ink tabular-nums-strict">
+                    0
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Platform Fit Limits -->
+          <div class="rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)]">
+            <h2 class="mono-eyebrow mb-3 text-mute">Platform Character Limits</h2>
+            <div class="space-y-2.5">
+              {PLATFORM_LIMITS.map((limit) => (
+                <div data-limit-row={limit.maxChars}>
+                  <div class="mb-1 flex items-center justify-between text-[12px]">
+                    <span class="font-medium text-ink">{limit.label}</span>
+                    <span class="font-mono text-mute tabular-nums-strict" data-limit-text>
+                      0 / {limit.maxChars.toLocaleString('en-US')}
+                    </span>
+                  </div>
+                  <div class="h-1.5 w-full overflow-hidden rounded-full bg-hairline-soft">
+                    <div
+                      data-limit-bar
+                      class="h-full w-0 rounded-full bg-link transition-[width,background-color] duration-150"
+                    ></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Top Keywords -->
+          <div class="rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)]">
+            <h2 class="mono-eyebrow mb-3 text-mute">Top Keywords</h2>
+            <div id="cnt-keywords" class="flex flex-wrap gap-1.5 text-[12px] text-mute">
+              Start typing to analyze keyword density…
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ToolCardsGrid excludeId="counter" />
+</Layout>
+
+<script>
+  import {
+    analyzeText,
+    copyToClipboard,
+    downloadTextFile,
+    formatBytes,
+    formatDuration,
+    formatNumber,
+    getTopKeywords,
+    sendToTool,
+    showToast,
+  } from '../lib/text-utils';
+  import { setupHandoffBanner, setupSendToMenus } from '../lib/handoff-ui';
+
+  const inputEl = document.getElementById('cnt-input') as HTMLTextAreaElement;
+  const keywordsEl = document.getElementById('cnt-keywords') as HTMLElement;
+  const limitRows = Array.from(document.querySelectorAll<HTMLElement>('[data-limit-row]'));
+
+  const els = {
+    words: document.getElementById('m-words') as HTMLElement,
+    chars: document.getElementById('m-chars') as HTMLElement,
+    noSpaces: document.getElementById('m-no-spaces') as HTMLElement,
+    graphemes: document.getElementById('m-graphemes') as HTMLElement,
+    sentences: document.getElementById('m-sentences') as HTMLElement,
+    paragraphs: document.getElementById('m-paragraphs') as HTMLElement,
+    lines: document.getElementById('m-lines') as HTMLElement,
+    tokens: document.getElementById('m-tokens') as HTMLElement,
+    read: document.getElementById('m-read') as HTMLElement,
+    speak: document.getElementById('m-speak') as HTMLElement,
+    pages: document.getElementById('m-pages') as HTMLElement,
+    bytes: document.getElementById('m-bytes') as HTMLElement,
+  };
+
+  function render() {
+    const text = inputEl.value;
+    const stats = analyzeText(text);
+
+    els.words.textContent = formatNumber(stats.words);
+    els.chars.textContent = formatNumber(stats.chars);
+    els.noSpaces.textContent = formatNumber(stats.charsNoSpaces);
+    els.graphemes.textContent = formatNumber(stats.graphemes);
+    els.sentences.textContent = formatNumber(stats.sentences);
+    els.paragraphs.textContent = formatNumber(stats.paragraphs);
+    els.lines.textContent = formatNumber(stats.lines);
+    els.tokens.textContent = formatNumber(stats.tokensEst);
+    els.read.textContent = formatDuration(stats.readSeconds);
+    els.speak.textContent = formatDuration(stats.speakSeconds);
+    els.pages.textContent = `${stats.pagesSingle} / ${stats.pagesDouble}`;
+    els.bytes.textContent = formatBytes(stats.utf8Bytes);
+
+    limitRows.forEach((row) => {
+      const max = Number(row.dataset.limitRow) || 1;
+      const textEl = row.querySelector<HTMLElement>('[data-limit-text]');
+      const barEl = row.querySelector<HTMLElement>('[data-limit-bar]');
+      const ratio = Math.min(100, Math.round((stats.chars / max) * 100));
+      const over = stats.chars > max;
+
+      if (textEl) {
+        textEl.textContent = `${formatNumber(stats.chars)} / ${formatNumber(max)}`;
+        textEl.className = over
+          ? 'font-mono font-medium text-error tabular-nums-strict'
+          : 'font-mono text-mute tabular-nums-strict';
+      }
+      if (barEl) {
+        barEl.style.width = `${ratio}%`;
+        barEl.className = over
+          ? 'h-full rounded-full bg-error transition-[width,background-color] duration-150'
+          : 'h-full rounded-full bg-link transition-[width,background-color] duration-150';
+      }
+    });
+
+    const kw = getTopKeywords(text, 8);
+    keywordsEl.replaceChildren();
+    if (kw.length === 0) {
+      keywordsEl.textContent = 'Start typing to analyze keyword density…';
+    } else {
+      kw.forEach((item) => {
+        const badge = document.createElement('span');
+        badge.className =
+          'rounded-sm border border-hairline bg-canvas px-2 py-1 font-mono text-[11px] text-ink tabular-nums-strict';
+        badge.textContent = `${item.word} · ${item.count} (${item.pct}%)`;
+        keywordsEl.appendChild(badge);
+      });
+    }
+  }
+
+  setupHandoffBanner(
+    (incoming) => {
+      inputEl.value = incoming;
+    },
+    () => {
+      inputEl.value = '';
+      render();
+    }
+  );
+
+  inputEl.addEventListener('input', render);
+
+  document.getElementById('cnt-paste-btn')?.addEventListener('click', async () => {
+    try {
+      const txt = await navigator.clipboard.readText();
+      if (txt) {
+        inputEl.value = txt;
+        render();
+        showToast('Pasted from clipboard');
+      }
+    } catch {
+      showToast('Press Ctrl+V / ⌘V inside the text box');
+    }
+  });
+
+  document.getElementById('cnt-trim-btn')?.addEventListener('click', () => {
+    inputEl.value = inputEl.value
+      .replace(/[ \t]+/g, ' ')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+    render();
+    showToast('Collapsed extra spaces and blank lines');
+  });
+
+  document.getElementById('cnt-clear-btn')?.addEventListener('click', () => {
+    inputEl.value = '';
+    render();
+    inputEl.focus();
+  });
+
+  document.getElementById('cnt-copy-btn')?.addEventListener('click', () => {
+    copyToClipboard(inputEl.value, 'Copied text to clipboard');
+  });
+
+  document.getElementById('cnt-download-btn')?.addEventListener('click', () => {
+    if (!inputEl.value) {
+      showToast('Enter text first');
+      return;
+    }
+    downloadTextFile('text-count-export.txt', inputEl.value);
+  });
+
+  document.getElementById('cnt-repeat-btn')?.addEventListener('click', () => {
+    sendToTool('/', inputEl.value, 'Word Counter');
+  });
+
+  setupSendToMenus(() => inputEl.value, 'Word Counter');
+  render();
+</script>

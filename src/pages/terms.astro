@@ -1,0 +1,106 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE_META } from '../data/tools';
+---
+
+<Layout
+  title={`Terms & Conditions — ${SITE_META.name}`}
+  description="Terms & Conditions for using Real Text Repeater client-side text utilities and Unicode tools."
+  canonicalPath="/terms/"
+>
+  <PageHero
+    eyebrow="LEGAL & TRUST"
+    title="Terms & Conditions"
+    description="Clear terms and responsible-use guidelines governing your access to Real Text Repeater utilities."
+    compact
+  />
+
+  <section class="py-12">
+    <div class="mx-auto max-w-3xl space-y-6 px-4 sm:px-6">
+      <div class="rounded-md border border-hairline bg-surface p-6 shadow-[var(--shadow-whisper)] space-y-5 text-[14px] leading-6 text-body sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-4 text-[12px] text-mute">
+          <span class="font-mono uppercase">Document: Terms &amp; Conditions</span>
+          <span class="font-mono">Last updated: December 2, 2026</span>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-[18px] font-semibold tracking-[-0.02em] text-ink">1. Acceptance of Terms</h2>
+          <p>
+            By accessing or using <span translate="no">{SITE_META.domain}</span> (“<span translate="no">{SITE_META.name}</span>”),
+            you agree to be bound by these Terms &amp; Conditions and our{' '}
+            <a href="/privacy/" class="focus-ring text-link hover:underline">Privacy Policy</a>.
+            If you do not agree with these terms, please discontinue use of the site.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-[18px] font-semibold tracking-[-0.02em] text-ink">2. Acceptable &amp; Responsible Use</h2>
+          <p>
+            <span translate="no">{SITE_META.name}</span> provides browser-based text repetition, formatting,
+            word counting, notepad, and Unicode inspection tools for personal, creative, educational, and software
+            QA testing purposes. You are solely responsible for all content you generate and must not use these
+            utilities to send unsolicited spam, harass others, or violate the terms of service of any third-party
+            messaging or social platform.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-[18px] font-semibold tracking-[-0.02em] text-ink">3. Local Execution &amp; Your Content</h2>
+          <p>
+            All text processing occurs locally in your browser. You retain full responsibility and ownership
+            over the text you enter, transform, export, or store in your browser’s local storage.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-[18px] font-semibold tracking-[-0.02em] text-ink">4. Intellectual Property</h2>
+          <p>
+            The website design, source code, branding, and documentation on{' '}
+            <span translate="no">{SITE_META.name}</span> belong to their respective owners and may not be
+            scraped, cloned, or redistributed as a competing service without prior permission.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-[18px] font-semibold tracking-[-0.02em] text-ink">5. Availability &amp; Disclaimer of Warranties</h2>
+          <p>
+            All tools are provided on an “as is” and “as available” basis without warranties of any kind,
+            express or implied. Unicode character rendering, invisible space behavior, and maximum character
+            limits vary across operating systems, fonts, and receiving applications.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-[18px] font-semibold tracking-[-0.02em] text-ink">6. Limitation of Liability</h2>
+          <p>
+            To the fullest extent permitted by applicable law, <span translate="no">{SITE_META.name}</span> shall
+            not be liable for any indirect, incidental, special, or consequential damages arising from your use
+            of, or inability to use, the tools or generated outputs—including browser memory limits when generating
+            extremely large text blocks.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-[18px] font-semibold tracking-[-0.02em] text-ink">7. Changes to These Terms</h2>
+          <p>
+            We may revise these Terms &amp; Conditions at any time by updating this page. Continued use of the
+            website after updates are posted constitutes acceptance of the revised terms.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h2 class="text-[18px] font-semibold tracking-[-0.02em] text-ink">8. Contact</h2>
+          <p>
+            For questions regarding these Terms &amp; Conditions, visit our{' '}
+            <a href="/contact/" class="focus-ring text-link hover:underline">Contact Us</a>{' '}
+            page or email{' '}
+            <a href={`mailto:${SITE_META.email}`} class="focus-ring text-link hover:underline" translate="no">
+              {SITE_META.email}
+            </a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import ToolCardsGrid from '../components/ToolCardsGrid.astro';
+import Icon from '../components/Icon.astro';
+import { SITE_META } from '../data/tools';
+---
+
+<Layout
+  title={`About Us — ${SITE_META.name}`}
+  description="Learn about Real Text Repeater: why we built a fast, zero-ad, 100% client-side text utility suite, plus practical tips for messaging, Unicode, and grapheme accuracy."
+  canonicalPath="/about/"
+>
+  <PageHero
+    eyebrow="ABOUT US · ARCHITECTURE & GUIDE"
+    title="Built to be fast, honest, and distraction-free."
+    description="Real Text Repeater replaces cluttered, ad-heavy text utilities with a focused developer-grade workspace that executes 100% client-side."
+    compact
+  />
+
+  <section class="py-12">
+    <div class="mx-auto max-w-[1200px] space-y-8 px-4 sm:px-6">
+      <!-- Who we are / Mission banner -->
+      <div class="rounded-md border border-hairline bg-surface p-6 shadow-[var(--shadow-whisper)] sm:p-8">
+        <div class="grid gap-6 md:grid-cols-12 md:items-center">
+          <div class="space-y-3 md:col-span-8">
+            <p class="mono-eyebrow text-mute">OUR MISSION</p>
+            <h2 class="text-[22px] font-semibold tracking-[-0.03em] text-ink sm:text-[26px]">
+              Everyday text tools without pop-ups, trackers, or server uploads.
+            </h2>
+            <p class="text-[14px] leading-6 text-body">
+              Most online text repeaters and Unicode generators bury simple controls under intrusive banners,
+              slow server round-trips, and broken emoji handling. <span translate="no">{SITE_META.name}</span> was
+              created to deliver instant, reliable utilities—whether you are formatting a greeting for friends,
+              testing 100,000-character payloads in QA, inspecting hidden zero-width characters, or drafting
+              clean copy in a distraction-free notepad.
+            </p>
+          </div>
+          <div class="flex flex-col gap-2.5 md:col-span-4 md:items-end">
+            <a
+              href="/contact/"
+              class="focus-ring inline-flex h-10 w-full items-center justify-center gap-2 rounded-pill bg-primary px-5 text-[14px] font-medium text-on-primary transition-opacity hover:opacity-90 md:w-auto"
+            >
+              <span>Get in Touch</span>
+              <Icon name="arrow-right" class="h-4 w-4" />
+            </a>
+            <a
+              href="/tools/"
+              class="focus-ring inline-flex h-10 w-full items-center justify-center rounded-pill border border-hairline bg-canvas px-5 text-[14px] font-medium text-ink transition-colors hover:bg-hairline-soft md:w-auto"
+            >
+              Browse All 8 Tools
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Architecture & Guide Cards -->
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="rounded-md border border-hairline bg-surface p-6 shadow-[var(--shadow-whisper)]">
+          <p class="mono-eyebrow mb-2 text-mute">01 · CLIENT-SIDE ARCHITECTURE</p>
+          <h2 class="text-[20px] font-semibold tracking-[-0.02em] text-ink">Zero servers, zero ads, zero paywalls</h2>
+          <p class="mt-2 text-[14px] leading-6 text-body">
+            Every operation—from repeating 100,000 lines to inspecting zero-width Unicode characters or
+            calculating LLM token estimates—runs directly inside your browser. Nothing you type is ever
+            transmitted to an API or stored remotely.
+          </p>
+        </div>
+
+        <div class="rounded-md border border-hairline bg-surface p-6 shadow-[var(--shadow-whisper)]">
+          <p class="mono-eyebrow mb-2 text-mute">02 · WHATSAPP &amp; MESSAGING TIPS</p>
+          <h2 class="text-[20px] font-semibold tracking-[-0.02em] text-ink">Clean formatting across apps</h2>
+          <p class="mt-2 text-[14px] leading-6 text-body">
+            WhatsApp supports up to ~65,536 characters per message. For repeating greetings or reminders,
+            use “New Line” or custom bullet separators. To send a completely blank message or keep
+            Instagram caption spacing intact, use Hangul Filler (<code class="font-mono text-ink" translate="no">U+3164</code>)
+            from our Invisible Character workbench.
+          </p>
+        </div>
+
+        <div class="rounded-md border border-hairline bg-surface p-6 shadow-[var(--shadow-whisper)]">
+          <p class="mono-eyebrow mb-2 text-mute">03 · GRAPHEME ACCURACY</p>
+          <h2 class="text-[20px] font-semibold tracking-[-0.02em] text-ink">Emoji-safe string operations</h2>
+          <p class="mt-2 text-[14px] leading-6 text-body">
+            Naive JavaScript tools split strings with <code class="font-mono text-ink" translate="no">.split(&quot;&quot;)</code>,
+            which corrupts emojis and surrogate pairs. Our Reverser, Fancy Fonts, and Counter use
+            <code class="font-mono text-ink" translate="no">Intl.Segmenter</code> grapheme clusters so compound emojis stay intact.
+          </p>
+        </div>
+
+        <div class="rounded-md border border-hairline bg-surface p-6 shadow-[var(--shadow-whisper)]">
+          <p class="mono-eyebrow mb-2 text-mute">04 · CROSS-TOOL PIPELINE</p>
+          <h2 class="text-[20px] font-semibold tracking-[-0.02em] text-ink">Chain tools without losing large text</h2>
+          <p class="mt-2 text-[14px] leading-6 text-body">
+            Use “Send to tool” on any page to carry text straight into the Repeater, Word Counter,
+            Case Converter, or Invisible Character X-Ray Inspector—even for 100,000-character outputs.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ToolCardsGrid />
+</Layout>

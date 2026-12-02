@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+---
+
+<div
+  data-handoff-banner
+  hidden
+  class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-md border border-link-soft bg-link-soft/35 px-3.5 py-2.5 text-[13px] text-ink"
+>
+  <div class="flex items-center gap-2">
+    <Icon name="sparkles" class="h-4 w-4 text-link" />
+    <span>
+      Carried over from <strong class="font-medium" data-handoff-source>previous tool</strong>.
+    </span>
+  </div>
+  <button
+    type="button"
+    data-handoff-clear
+    class="focus-ring rounded-sm border border-hairline bg-surface px-2.5 py-1 text-[12px] font-medium text-body transition-colors hover:text-ink"
+  >
+    Start fresh
+  </button>
+</div>
