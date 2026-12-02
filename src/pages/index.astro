@@ -28,24 +28,173 @@ const COUNT_PILLS = [
   { label: '10k', count: 10000 },
   { label: '100k', count: 100000 },
 ];
+const HOME_FAQ_GROUPS = [
+  {
+    eyebrow: '01 · TEXT REPEATER & MESSAGING',
+    heading: 'Text Repeater & Bulk Copy-Paste FAQs',
+    items: [
+      {
+        q: 'What is a text repeater?',
+        a: 'A text repeater is an online utility that duplicates any word, phrase, emoji, or line template multiple times automatically—up to 1,000,000 repetitions on Real Text Repeater—with custom separators like new lines, spaces, or commas so you can copy and paste the output in one click.',
+      },
+      {
+        q: 'How can I multiply text 100 times?',
+        a: 'Enter your word or emoji into the input box at the top of the page, click the 100× quick count pill (or type 100 into the Repeat count field), choose New Line or Space, and click Copy Output.',
+      },
+      {
+        q: 'How can I repeat text 1000 times?',
+        a: 'Click the 1k quick count pill or enter 1000 in the Repeat count box. The repeated output updates instantly in your browser, ready to copy to clipboard or export as a .txt file.',
+      },
+      {
+        q: 'How do I message someone 1000 times?',
+        a: 'Generate 1,000 lines using the 1k preset, check the platform character limit badge (WhatsApp supports up to 65,536 characters per message), and click the WhatsApp button or Copy Output to paste into your chat. Always send repeated messages responsibly to friends who welcome them.',
+      },
+      {
+        q: 'How do you say "hi" 100 times?',
+        a: 'Type hi in the text box, click the 100× pill, choose whether you want each "hi" on a new line or separated by spaces, and click Copy Output or WhatsApp to send it immediately.',
+      },
+      {
+        q: 'How to text someone repeatedly?',
+        a: 'Create a repeated greeting, emoji pattern, or numbered reminder using {i} in the Text Repeater, copy the formatted block with one click, and paste it into WhatsApp, iMessage, SMS, or Discord. Respect recipient preferences and platform anti-spam rules.',
+      },
+      {
+        q: 'How to send prank text messages?',
+        a: 'For lighthearted pranks with friends, try repeating a harmless phrase or emoji, flipping text upside down in Pre-repeat transform, or sending a blank message via our Invisible Character tool—while keeping pranks friendly and non-disruptive.',
+      },
+      {
+        q: 'How can I copy and paste words 1000 times?',
+        a: 'Type your word, select the 1k count pill, and click Copy Output (or press Ctrl/⌘ + Enter). Even for huge multi-thousand-line payloads, the full repeated string is copied cleanly to your clipboard without freezing your browser.',
+      },
+      {
+        q: 'How do numbered lists and {i} templates work?',
+        a: 'Write “Day {i}: Focus” in the input box or pick a numbering preset in Advanced Options (1., 1), or [001]). Each repetition automatically increments {i} starting from 1.',
+      },
+      {
+        q: 'Is anything I type stored or sent to a server?',
+        a: 'No. Real Text Repeater runs 100% client-side in JavaScript. Recent job history is saved only in your local browser storage and can be cleared in one click.',
+      },
+    ],
+  },
+  {
+    eyebrow: '02 · INVISIBLE & BLANK TEXT',
+    heading: 'Invisible Text, TikTok & Instagram FAQs',
+    items: [
+      {
+        q: 'How to send text with invisible ink?',
+        a: 'On iPhone iMessage, type your message, press and hold the blue Send button, choose Bubble, and tap Invisible Ink so recipients swipe to reveal it. For blank Unicode messages on WhatsApp, Discord, or social bios, copy Hangul Filler (U+3164) from our Invisible Text Generator.',
+      },
+      {
+        q: 'How to get invisible text in TikTok?',
+        a: 'Open our Invisible Text Generator, copy Hangul Filler (U+3164) from the Invisible Text Box, go to TikTok Edit Profile, and paste it into your Name or Bio to create a blank display name or clean line spacing.',
+      },
+      {
+        q: 'How does invisible text for Instagram comments bypass work?',
+        a: 'Instagram strips regular spacebar characters in empty comments and bio line breaks, so users copy non-collapsing Unicode fillers like Hangul Filler (U+3164) or Braille Blank (U+2800) to post blank-looking comments or clean spacing while remaining subject to Instagram’s community rules.',
+      },
+      {
+        q: 'How to send a blank text?',
+        a: 'Click “+ Blank [ㅤ]” above the emoji bar on the Repeater—or use the Invisible Text Box on our Invisible Character page—to copy U+3164 and paste it into WhatsApp, Discord, or SMS as an empty message.',
+      },
+    ],
+  },
+  {
+    eyebrow: '03 · ZALGO & GLITCH TEXT',
+    heading: 'Zalgo, Cursed Letters & Glitch Text FAQs',
+    items: [
+      {
+        q: 'What is a Zalgo text?',
+        a: 'Zalgo text (often called cursed or glitch text) is regular text decorated with stacked Unicode combining diacritical marks above, through, and below each letter so it appears distorted or dripping across chat apps and bios.',
+      },
+      {
+        q: 'Why is Zalgo text banned?',
+        a: 'Many chat servers, online games, and forums restrict heavy Zalgo text because dozens of stacked combining marks overflow vertical line boxes, cover neighboring messages, disrupt screen readers, and can slow down client rendering.',
+      },
+      {
+        q: 'How can I generate glitch text?',
+        a: 'Open our Zalgo Text Generator, type your phrase, adjust the Glitch intensity slider (from Mini to Max), toggle Above, Middle, or Below marks, and click Copy to paste it anywhere.',
+      },
+      {
+        q: 'How to type Zalgo text?',
+        a: 'Standard keyboards cannot easily stack dozens of combining Unicode marks at once. Instead, type normal letters into our Zalgo Text Generator or pick “Zalgo Glitch” inside the Repeater’s Pre-repeat transform menu to convert and copy it instantly.',
+      },
+      {
+        q: 'How to type the cursed letters?',
+        a: 'You can create cursed letters by combining base characters with Unicode combining marks (U+0300–U+036F). Our Zalgo Text Generator automates this stacking with a single slider so you can copy cursed text cleanly or strip marks with Unglitch.',
+      },
+      {
+        q: 'How to make glitch text?',
+        a: 'Enter any word or sentence into the Zalgo Text Generator, choose a preset like Normal or Crazy, click Shuffle Style to randomize the combining marks, and copy or repeat the glitched output.',
+      },
+    ],
+  },
+];
+
+const HOME_FAQS = HOME_FAQ_GROUPS.flatMap((group) => group.items);
+
+const HOME_JSON_LD = [
+  {
+    '@type': 'WebSite',
+    name: SITE_META.name,
+    url: SITE_META.url,
+    description:
+      'Free text repeater online, invisible text generator, word counter online, and Zalgo text generator running 100% client-side in your browser.',
+  },
+  {
+    '@type': 'WebApplication',
+    name: 'Text Repeater — Real Text Repeater',
+    url: SITE_META.url,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    browserRequirements: 'Requires JavaScript',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    featureList: [
+      'Repeat text 100 times or up to 1,000,000 times online',
+      'One-click copy and paste and WhatsApp direct sharing',
+      'Custom separators, {i} auto-numbering, and inline Unicode styles',
+      'Grapheme-safe character, word, byte, and LLM token counter',
+    ],
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: HOME_FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a,
+      },
+    })),
+  },
+];
 ---
 
 <Layout
-  title={`${SITE_META.name} — Repeat Text, Emojis & Patterns Up to 1,000,000 Times`}
-  description="Repeat any text, emoji, or numbered template up to 1,000,000 times instantly in your browser. Custom separators, inline styling, live metrics, and one-click copy or WhatsApp share."
+  title="Text Repeater — Free Text Repeater Online | Real Text Repeater"
+  description="Free text repeater online by Real Text Repeater. Repeat text 100 times or up to 1,000,000× for WhatsApp—with copy and paste, invisible text & word counter."
+  ogTitle="Text Repeater — Free Text Repeater Online & Copy-Paste Toolkit"
+  ogDescription="Repeat any text 100× or up to 1,000,000 times for WhatsApp, Discord, and QA. Includes copy-and-paste invisible text for TikTok/Instagram, word counter, and Zalgo text generator."
+  ogImage="/og-image.png"
+  ogImageAlt="Real Text Repeater — Free Text Repeater Online with 100× presets, Invisible Text, Word Counter, and Zalgo Generator"
+  keywords="text repeater, text repeater online, free text repeater, real text repeater, text repeater copy and paste, text repeater 100 times, text repeater whatsapp, invisible text generator, word counter online, zalgo text generator"
   canonicalPath="/"
+  jsonLd={HOME_JSON_LD}
 >
   <!-- Hero Band (Vercel Mesh Gradient strictly confined here per DESIGN.md) -->
   <section class="vercel-hero-mesh vercel-hero-grid border-b border-hairline bg-canvas">
     <div class="relative z-10 mx-auto max-w-[1200px] px-4 py-12 sm:px-6 sm:py-16">
       <div class="mx-auto max-w-3xl text-center">
-        <p class="mono-eyebrow mb-3 text-mute">TEXT UTILITY SUITE · REALTEXTREPEATER.COM</p>
+        <p class="mono-eyebrow mb-3 text-mute">TEXT REPEATER ONLINE · REALTEXTREPEATER.COM</p>
         <h1 class="text-[36px] leading-[1.06] font-semibold tracking-[-0.04em] text-ink sm:text-[48px] sm:leading-[48px] sm:tracking-[-2.4px]">
-          Repeat text, emojis, and patterns at scale.
+          Free Text Repeater Online: Repeat Text, Emojis &amp; Patterns.
         </h1>
         <p class="mx-auto mt-4 max-w-2xl text-[16px] leading-6 text-body">
-          Live-updating text repeater up to 1,000,000× with custom delimiters, numbered templates,
-          inline Unicode styles, and instant export. 100% private in your browser.
+          Repeat any text 100 times—or up to 1,000,000×—with Real Text Repeater. Customize delimiters,
+          copy and paste in one click, send to WhatsApp, or switch seamlessly to our invisible text generator,
+          word counter, and Zalgo text tools.
         </p>
 
         <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -570,38 +719,193 @@ const COUNT_PILLS = [
     </div>
   </section>
 
-  <!-- FAQ Section -->
-  <section class="border-t border-hairline bg-canvas py-16">
+  <!-- Comprehensive SEO Guide Section (~950 words about the tool) -->
+  <section id="about-text-repeater" class="border-t border-hairline bg-canvas py-16">
     <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
-      <div class="mb-8">
-        <p class="mono-eyebrow mb-2 text-mute">QUESTIONS</p>
-        <h2 class="text-[28px] leading-9 font-semibold tracking-[-0.03em] text-ink">
-          Frequently asked questions
+      <div class="max-w-3xl">
+        <p class="mono-eyebrow mb-2 text-mute">COMPLETE GUIDE · TEXT REPEATER ONLINE</p>
+        <h2 class="text-[28px] leading-9 font-semibold tracking-[-0.03em] text-ink sm:text-[32px] sm:leading-10">
+          About Real Text Repeater: Free Text Repeater Online &amp; Unicode Utility Suite
         </h2>
+        <p class="mt-4 text-[15px] leading-7 text-body">
+          <strong>Real Text Repeater</strong> is a fast, 100% browser-based <strong>Text Repeater</strong> designed for
+          everyday messaging, creative formatting, social media workflows, and software QA testing. Most websites
+          offering a <strong>text repeater online</strong> bury a tiny input box beneath intrusive ads, slow server
+          post-backs, or arbitrary daily limits. By contrast, this <strong>free text repeater</strong> executes every
+          transformation locally inside your browser tab with zero sign-ups, zero tracking pixels, and instant live
+          output. Whether you need a simple greeting repeated ten times, a <strong>text repeater 100 times</strong>
+          preset for celebratory messages, or a 1,000,000-character stress test payload for an engineering ticket, the
+          workspace responds the moment you type.
+        </p>
       </div>
 
-      <div class="grid gap-4 md:grid-cols-2">
-        {[
-          {
-            q: 'How many times can I repeat text without crashing my tab?',
-            a: 'You can repeat items up to 1,000,000 times (up to 5,000,000 total characters). For massive outputs over 50,000 characters, we keep the preview compact while Copy and Download .txt still give you the complete text.',
-          },
-          {
-            q: 'How do numbered lists and {i} templates work?',
-            a: 'Write “Day {i}: Focus” in the input box or pick a numbering preset in Advanced Options (1., 1), or [001]). Each repetition automatically increments {i} starting from 1.',
-          },
-          {
-            q: 'Can I repeat invisible blank characters for WhatsApp or Instagram?',
-            a: 'Yes! Click “+ Blank [ㅤ]” above the emoji bar or open the Invisible Character tool to copy Hangul Filler (U+3164) or Braille Blank (U+2800) and send it straight to the Repeater.',
-          },
-          {
-            q: 'Is anything I type stored or sent to a server?',
-            a: 'No. Everything runs 100% client-side in JavaScript. Recent job history is saved only in your local browser storage and can be cleared in one click.',
-          },
-        ].map((faq) => (
-          <div class="rounded-md border border-hairline bg-surface p-5">
-            <h3 class="text-[16px] font-semibold tracking-[-0.01em] text-ink">{faq.q}</h3>
-            <p class="mt-2 text-[14px] leading-5 text-body">{faq.a}</p>
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        <article class="rounded-md border border-hairline bg-surface p-6 shadow-[var(--shadow-whisper)]">
+          <h3 class="text-[19px] leading-7 font-semibold tracking-[-0.02em] text-ink">
+            How to Use the Text Repeater Copy and Paste Tool (100 Times to 1,000,000×)
+          </h3>
+          <p class="mt-3 text-[14px] leading-6 text-body">
+            Using our <strong>text repeater copy and paste</strong> workflow takes just seconds. Start by typing or
+            pasting any word, sentence, or emoji sequence into the input box—for example <code class="font-mono text-ink">Hello!</code> or
+            a numbered pattern like <code class="font-mono text-ink">Day {"{i}"}: Complete</code>. Next, enter your
+            target repetition count or tap one of the preset pills such as <code class="font-mono text-ink">10×</code>,{' '}
+            <code class="font-mono text-ink">50×</code>, <code class="font-mono text-ink">100×</code>, or{' '}
+            <code class="font-mono text-ink">100k</code>. Because repeating text 100 times is one of the most popular
+            daily tasks, the dedicated <code class="font-mono text-ink">100×</code> pill updates the output
+            immediately without reloading the page.
+          </p>
+          <p class="mt-3 text-[14px] leading-6 text-body">
+            You can format every repetition with New Line, Space, Comma, None, or a custom separator such as bullets
+            or pipes. Opening the advanced panel lets you apply pre-repeat Unicode styling—including UPPERCASE,
+            Small Caps, Bold Sans, upside-down flipping, or Zalgo distortion—along with automatic numbering, custom
+            prefixes and suffixes, or line shuffling. When your repeated output is ready, press <strong>Copy Output</strong>{' '}
+            or use <kbd class="rounded-[4px] border border-hairline bg-canvas px-1.5 py-0.5 font-mono text-[11px] text-ink" translate="no">Ctrl/⌘ + Enter</kbd>{' '}
+            for instant clipboard copy, download a clean <code class="font-mono text-ink">.txt</code> file, or export a
+            formatted JSON string array for developer scripts.
+          </p>
+        </article>
+
+        <article class="rounded-md border border-hairline bg-surface p-6 shadow-[var(--shadow-whisper)]">
+          <h3 class="text-[19px] leading-7 font-semibold tracking-[-0.02em] text-ink">
+            Text Repeater WhatsApp, Discord &amp; Social Limit Compatibility
+          </h3>
+          <p class="mt-3 text-[14px] leading-6 text-body">
+            Sharing repeated greetings, reminders, or fun emoji art in group chats is effortless with our dedicated{' '}
+            <strong>text repeater WhatsApp</strong> button. With a single click, Real Text Repeater opens a pre-filled
+            WhatsApp share link so you can forward repeated messages to friends or family without manually selecting
+            hundreds of lines on mobile. Every generated block displays real-time UTF-16 character counts, UTF-8 byte
+            weights, and visual platform fit indicators for X/Twitter (280 characters), Discord (2,000 characters),
+            Instagram captions (2,200 characters), and WhatsApp (65,536 characters).
+          </p>
+          <p class="mt-3 text-[14px] leading-6 text-body">
+            Knowing exact character limits before pasting saves time and prevents awkward mid-word truncation. For QA
+            engineers, designers, and content teams, the repeater also acts as an instant fixture generator: verify how
+            comments, form inputs, notification banners, and database columns behave under multi-line strings,
+            surrogate-pair emojis, and long non-breaking sequences. To protect browser memory on very large runs,
+            outputs above 50,000 characters render a lightweight preview while keeping the full payload ready for
+            clipboard copy or file download.
+          </p>
+        </article>
+
+        <article class="rounded-md border border-hairline bg-surface p-6 shadow-[var(--shadow-whisper)]">
+          <h3 class="text-[19px] leading-7 font-semibold tracking-[-0.02em] text-ink">
+            Invisible Text Generator: Copy and Paste Invisible Text for TikTok, Instagram &amp; Discord
+          </h3>
+          <p class="mt-3 text-[14px] leading-6 text-body">
+            Alongside text multiplication, the suite includes a full{' '}
+            <a href="/invisible-character/" class="focus-ring text-link hover:underline">
+              invisible text generator
+            </a>{' '}
+            for users who need reliable <strong>invisible text copy and paste</strong> across strict social apps. Unlike
+            an ordinary spacebar press—which apps strip or collapse automatically—verified Unicode fillers like Hangul
+            Filler (<code class="font-mono text-ink">U+3164</code>), Braille Pattern Blank (<code class="font-mono text-ink">U+2800</code>),
+            and Zero-Width Space (<code class="font-mono text-ink">U+200B</code>) are treated as real characters. Use our{' '}
+            <strong>invisible text box</strong> whenever you want a quick <strong>invisible text copy</strong>, or
+            generate up to 50,000 empty spaces in bulk and send them straight back to the repeater.
+          </p>
+          <p class="mt-3 text-[14px] leading-6 text-body">
+            Creators rely on this tool to <strong>copy and paste invisible text</strong> for multiple platforms: set{' '}
+            <strong>invisible text for TikTok</strong> blank bios or minimal display names, preserve clean paragraph
+            spacing with <strong>invisible text for Instagram</strong> captions using the built-in line-break formatter,
+            and send <strong>invisible text Discord</strong> empty messages or blank server nicknames. If you ever receive
+            suspicious text that looks blank or fails string comparisons, paste it into the X-Ray Inspector to reveal
+            and strip hidden zero-width characters in one click.
+          </p>
+        </article>
+
+        <article class="rounded-md border border-hairline bg-surface p-6 shadow-[var(--shadow-whisper)]">
+          <h3 class="text-[19px] leading-7 font-semibold tracking-[-0.02em] text-ink">
+            Word Counter Online, Character Counter &amp; Zalgo Text Generator Tools
+          </h3>
+          <p class="mt-3 text-[14px] leading-6 text-body">
+            Every workspace connects via our one-click “Send to tool” menu so you can measure or stylize any output
+            immediately. Open the{' '}
+            <a href="/counter/" class="focus-ring text-link hover:underline">
+              word counter online
+            </a>{' '}
+            when you need a <strong>free word counter</strong> and <strong>character counter online</strong> that stays
+            100% private. Writers familiar with the <strong>word counter Google Docs</strong> panel will find the same
+            core metrics—words, characters with and without spaces, sentences, paragraphs, and single/double-spaced
+            page estimates—plus reading time, speaking time, keyword density, and estimated LLM tokens. Social media
+            managers can also use it as a live <strong>Twitter character counter</strong> with a 280-character progress
+            bar alongside LinkedIn, Instagram, Discord, and SEO title trackers.
+          </p>
+          <p class="mt-3 text-[14px] leading-6 text-body">
+            Looking for expressive typography? Switch to our{' '}
+            <a href="/glitch-text/" class="focus-ring text-link hover:underline">
+              Zalgo text generator
+            </a>{' '}
+            to layer adjustable combining marks above, through, and below letters—or unglitch corrupted text back to
+            plain characters. You can also explore 28+ Unicode fonts on{' '}
+            <a href="/fancy-text/" class="focus-ring text-link hover:underline">Fancy Fonts</a>, toggle developer
+            naming conventions in{' '}
+            <a href="/case-converter/" class="focus-ring text-link hover:underline">Case Converter</a>, mirror emojis
+            safely in <a href="/reverse-flip/" class="focus-ring text-link hover:underline">Reverse &amp; Flip</a>, or
+            save long drafts in{' '}
+            <a href="/notepad/" class="focus-ring text-link hover:underline">Browser Notepad</a>.
+          </p>
+        </article>
+      </div>
+
+      <div class="mt-6 rounded-md border border-hairline bg-surface p-6 shadow-[var(--shadow-whisper)]">
+        <h3 class="text-[19px] leading-7 font-semibold tracking-[-0.02em] text-ink">
+          Practical Use Cases, Privacy &amp; Responsible Text Repetition
+        </h3>
+        <p class="mt-3 text-[14px] leading-6 text-body">
+          People use our <strong>Text Repeater</strong> across dozens of daily tasks: generating checklist templates
+          with numbered placeholders, formatting countdowns or habit trackers, sending festive greetings, building
+          markdown tables or SQL seed lists, and stress-testing UI layouts against long Unicode strings. Because every
+          calculation executes 100% locally in JavaScript with no server storage, confidential drafts, test payloads,
+          and personal notes never leave your device. To keep messaging fun and constructive, always respect recipient
+          preferences and platform rate limits on WhatsApp, Discord, Instagram, and TikTok, and preview character counts
+          before sending large multi-line blocks. Need a dedicated scratchpad or want to browse all eight browser tools?
+          Press <kbd class="rounded-[4px] border border-hairline bg-canvas px-1.5 py-0.5 font-mono text-[11px] text-ink" translate="no">⌘&nbsp;K</kbd>{' '}
+          anywhere or open the <a href="/tools/" class="focus-ring text-link hover:underline">All Tools Directory</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq" class="border-t border-hairline bg-surface py-16">
+    <div class="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <div class="mb-10 max-w-2xl">
+        <p class="mono-eyebrow mb-2 text-mute">QUESTIONS &amp; ANSWERS</p>
+        <h2 class="text-[28px] leading-9 font-semibold tracking-[-0.03em] text-ink sm:text-[32px] sm:leading-10">
+          Frequently asked questions
+        </h2>
+        <p class="mt-2 text-[14px] leading-6 text-body">
+          Answers for repeating text 100× or 1,000×, sending blank messages on TikTok and Instagram,
+          and creating or cleaning Zalgo glitch text.
+        </p>
+      </div>
+
+      <div class="space-y-8">
+        {HOME_FAQ_GROUPS.map((group, groupIndex) => (
+          <div>
+            <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+              <p class="mono-eyebrow text-mute">{group.eyebrow}</p>
+              <h3 class="text-[16px] font-semibold tracking-[-0.02em] text-ink">{group.heading}</h3>
+            </div>
+            <div class="grid gap-3 md:grid-cols-2">
+              {group.items.map((faq, itemIndex) => (
+                <details
+                  open={groupIndex === 0 && itemIndex < 2}
+                  class="group rounded-md border border-hairline bg-canvas p-5 transition-colors open:bg-surface open:shadow-[var(--shadow-whisper)]"
+                >
+                  <summary class="focus-ring flex cursor-pointer list-none items-start justify-between gap-3 rounded-sm text-[15px] leading-6 font-semibold tracking-[-0.01em] text-ink [&::-webkit-details-marker]:hidden">
+                    <span>{faq.q}</span>
+                    <Icon
+                      name="chevron-down"
+                      class="mt-1 h-4 w-4 shrink-0 text-mute transition-transform duration-150 group-open:rotate-180 group-open:text-ink"
+                    />
+                  </summary>
+                  <p class="mt-3 border-t border-hairline pt-3 text-[14px] leading-6 text-body">
+                    {faq.a}
+                  </p>
+                </details>
+              ))}
+            </div>
           </div>
         ))}
       </div>

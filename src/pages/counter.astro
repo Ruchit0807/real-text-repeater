@@ -7,17 +7,61 @@ import Icon from '../components/Icon.astro';
 import ToolCardsGrid from '../components/ToolCardsGrid.astro';
 import { PLATFORM_LIMITS } from '../lib/text-utils';
 import { SITE_META } from '../data/tools';
+
+const COUNTER_FAQS = [
+  {
+    q: 'How does this free word counter compare to the word counter in Google Docs?',
+    a: 'Like the word counter in Google Docs (Ctrl+Shift+C / ⌘+Shift+C), our word counter online tracks total words, characters with spaces, characters without spaces, and estimated page counts—while also adding emoji-safe grapheme clusters, reading/speaking times, keyword density, and LLM token estimates.',
+  },
+  {
+    q: 'Can I use this as a live Twitter character counter?',
+    a: 'Yes! The Platform Character Limits panel includes a real-time Twitter / X Post progress bar set to 280 characters, turning red as soon as your draft exceeds the limit.',
+  },
+  {
+    q: 'Does this character counter online count spaces and emojis accurately?',
+    a: 'Yes. It reports both UTF-16 Characters (matching JavaScript and most web forms) and Graphemes via Intl.Segmenter so compound emojis count as 1 visible character.',
+  },
+  {
+    q: 'Is my text uploaded when I use the word counter?',
+    a: 'No. Every calculation runs locally in your browser with zero server requests and zero word limits.',
+  },
+];
+
+const COUNTER_JSON_LD = [
+  {
+    '@type': 'WebApplication',
+    name: 'Word & Character Counter Online — Real Text Repeater',
+    url: `${SITE_META.url}/counter/`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: COUNTER_FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
 ---
 
 <Layout
-  title={`Word, Character, Grapheme & Token Counter — ${SITE_META.name}`}
-  description="Real-time word counter, UTF-16 character counter, emoji grapheme counter, reading/speaking time, LLM token estimator, keyword density, and social platform fit indicators."
+  title="Word Counter Online — Free Character & Twitter Counter"
+  description="Free word counter online and character counter online. Includes a live Twitter character counter (280 chars), Google Docs-style metrics, graphemes & LLM tokens."
+  ogTitle="Free Word Counter Online & Character Counter — Real Text Repeater"
+  ogDescription="Instant word counter online, character counter, Twitter 280-character tracker, Google Docs-equivalent page metrics, keyword density, and AI token estimation."
+  ogImage="/og-counter.png"
+  ogImageAlt="Word Counter Online — Free Word, Character, Twitter, and Token Counter"
+  keywords="word counter online, free word counter, character counter online, twitter character counter, word counter google docs"
   canonicalPath="/counter/"
+  jsonLd={COUNTER_JSON_LD}
 >
   <PageHero
-    eyebrow="REAL-TIME TEXT METRICS"
-    title="Word, character, grapheme & LLM token counter."
-    description="Measure words, characters (with and without spaces), emoji-safe graphemes, sentences, reading time, estimated AI tokens, and social platform character limits in real time."
+    eyebrow="WORD & CHARACTER COUNTER ONLINE"
+    title="Free Word Counter & Character Counter Online."
+    description="Instant word counter online with characters (with and without spaces), Google Docs-style page metrics, a live Twitter character counter (280 chars), emoji graphemes, reading time, and AI tokens."
     compact
   />
 
@@ -161,6 +205,45 @@ import { SITE_META } from '../data/tools';
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Counter Guide & FAQ -->
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <article class="rounded-md border border-hairline bg-surface p-6 shadow-[var(--shadow-whisper)]">
+          <p class="mono-eyebrow mb-2 text-mute">GOOGLE DOCS ALTERNATIVE</p>
+          <h2 class="text-[19px] font-semibold tracking-[-0.02em] text-ink">
+            Free Word Counter Online vs. Word Counter in Google Docs
+          </h2>
+          <p class="mt-2 text-[14px] leading-6 text-body">
+            Searching for a quick <strong>word counter Google Docs</strong> equivalent without opening Drive or signing
+            into an account? Our <strong>free word counter</strong> calculates words, characters, characters excluding
+            spaces, and single/double-spaced page estimates instantly in any browser—while adding keyword density,
+            reading time, speaking time, and estimated AI prompt tokens.
+          </p>
+        </article>
+
+        <article class="rounded-md border border-hairline bg-surface p-6 shadow-[var(--shadow-whisper)]">
+          <p class="mono-eyebrow mb-2 text-mute">SOCIAL &amp; SEO LIMITS</p>
+          <h2 class="text-[19px] font-semibold tracking-[-0.02em] text-ink">
+            Live Character Counter Online &amp; Twitter Character Counter
+          </h2>
+          <p class="mt-2 text-[14px] leading-6 text-body">
+            Built-in progress bars make this tool a fast <strong>character counter online</strong> and{' '}
+            <strong>Twitter character counter</strong> (280 characters). Write once and check fit across SEO titles
+            (60), Instagram bios (150), SMS (160), Discord (2,000), Instagram captions (2,200), LinkedIn (3,000), and
+            WhatsApp (65,536). Need to multiply text? Send your draft straight to our{' '}
+            <a href="/" class="focus-ring text-link hover:underline">Text Repeater</a>.
+          </p>
+        </article>
+      </div>
+
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        {COUNTER_FAQS.map((faq) => (
+          <div class="rounded-md border border-hairline bg-surface p-5">
+            <h3 class="text-[16px] font-semibold tracking-[-0.01em] text-ink">{faq.q}</h3>
+            <p class="mt-2 text-[14px] leading-5 text-body">{faq.a}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>

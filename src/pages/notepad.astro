@@ -11,7 +11,20 @@ import { SITE_META } from '../data/tools';
 <Layout
   title={`Browser Notepad — Local Autosave Scratchpad | ${SITE_META.name}`}
   description="Distraction-free multi-tab browser notepad with instant localStorage autosave, word/character/token counters, print/PDF support, and .txt / .md download."
+  ogTitle="Browser Notepad — Free Local Autosave Online Scratchpad"
+  ogDescription="Private multi-tab online notepad with automatic local browser saving, word & character counts, and instant .txt/.md export."
+  ogImage="/og-image.png"
+  ogImageAlt="Browser Notepad — Real Text Repeater"
+  keywords="online notepad, free browser notepad, local autosave scratchpad, word counter notepad"
   canonicalPath="/notepad/"
+  jsonLd={{
+    '@type': 'WebApplication',
+    name: 'Browser Notepad — Real Text Repeater',
+    url: `${SITE_META.url}/notepad/`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  }}
 >
   <PageHero
     eyebrow="LOCAL SCRATCHPAD"

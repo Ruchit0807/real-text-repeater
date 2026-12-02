@@ -7,8 +7,20 @@ import { SITE_META, TOOLS } from '../data/tools';
 
 <Layout
   title={`All Text Tools Directory — ${SITE_META.name}`}
-  description="Browse every client-side text utility on Real Text Repeater: Text Repeater, Invisible Character Generator, Word & Token Counter, Case Converter, Fancy Unicode Styles, Glitch Text, and Browser Notepad."
+  description="Browse every free client-side tool on Real Text Repeater: Text Repeater online, Invisible Text Generator, Word Counter online, Zalgo Text Generator, Case Converter & Notepad."
+  ogTitle="All Text Tools Directory — Free Text Repeater, Invisible Text & Word Counter"
+  ogDescription="Explore 8 browser-based text utilities with zero ads: Text Repeater, Invisible Text Copy & Paste, Word & Twitter Character Counter, Zalgo Generator, and more."
+  ogImage="/og-image.png"
+  ogImageAlt="Real Text Repeater — All 8 Client-Side Text Tools Directory"
+  keywords="text repeater online, invisible text generator, word counter online, zalgo text generator, real text repeater tools"
   canonicalPath="/tools/"
+  jsonLd={{
+    '@type': 'CollectionPage',
+    name: 'All Text Tools Directory — Real Text Repeater',
+    url: `${SITE_META.url}/tools/`,
+    description:
+      'Directory of 8 free client-side text utilities including Text Repeater, Invisible Text Generator, Word & Character Counter, and Zalgo Text Generator.',
+  }}
 >
   <PageHero
     eyebrow="TOOLS DIRECTORY"

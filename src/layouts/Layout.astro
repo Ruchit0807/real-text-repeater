@@ -11,10 +11,41 @@ interface Props {
   description: string;
   canonicalPath?: string;
   noindex?: boolean;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  keywords?: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const { title, description, canonicalPath = Astro.url.pathname, noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+  ogTitle,
+  ogDescription,
+  ogImage = '/og-image.png',
+  ogImageAlt = `${SITE_META.name} — Free Text Repeater Online & Unicode Toolkit`,
+  ogType = 'website',
+  keywords,
+  jsonLd,
+} = Astro.props;
+
 const canonicalUrl = new URL(canonicalPath, SITE_META.url).toString();
+const resolvedOgTitle = ogTitle ?? title;
+const resolvedOgDescription = ogDescription ?? description;
+const resolvedOgImageUrl = new URL(ogImage, SITE_META.url).toString();
+const jsonLdItems = jsonLd
+  ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).map((entry) =>
+      JSON.stringify({
+        '@context': 'https://schema.org',
+        ...entry,
+      }).replace(/<\//g, '\\u003c/')
+    )
+  : [];
 ---
 
 <!doctype html>
@@ -29,22 +60,43 @@ const canonicalUrl = new URL(canonicalPath, SITE_META.url).toString();
     {noindex ? (
       <meta name="robots" content="noindex, nofollow" />
     ) : (
-      <link rel="canonical" href={canonicalUrl} />
+      <>
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <link rel="canonical" href={canonicalUrl} />
+      </>
     )}
     <meta name="generator" content={Astro.generator} />
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    {keywords && <meta name="keywords" content={keywords} />}
 
-    <meta property="og:type" content="website" />
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE_META.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={resolvedOgTitle} />
+    <meta property="og:description" content={resolvedOgDescription} />
     {!noindex && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:image" content={resolvedOgImageUrl} />
+    <meta property="og:image:secure_url" content={resolvedOgImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
 
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <!-- Twitter / X Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:domain" content={SITE_META.domain} />
+    {!noindex && <meta name="twitter:url" content={canonicalUrl} />}
+    <meta name="twitter:title" content={resolvedOgTitle} />
+    <meta name="twitter:description" content={resolvedOgDescription} />
+    <meta name="twitter:image" content={resolvedOgImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    {jsonLdItems.map((item) => (
+      <script is:inline type="application/ld+json" set:html={item} />
+    ))}
 
     <Font cssVariable="--font-geist" preload />
     <Font cssVariable="--font-geist-mono" />

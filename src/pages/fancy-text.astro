@@ -21,7 +21,20 @@ const CATEGORIES = [
 <Layout
   title={`Fancy Text, Small Text & Big Unicode Font Generator — ${SITE_META.name}`}
   description="Generate 28+ stylish Unicode fonts including Bold, Cursive, Gothic, Small Caps, Superscript, Circled, Squared, Fullwidth, and Strikethrough with instant copy and Repeater handoff."
+  ogTitle="Fancy Text & Unicode Font Generator — Copy & Paste 28+ Styles"
+  ogDescription="Convert ordinary text into copy-and-paste Unicode styles for Instagram, TikTok, Discord, and X bios—then repeat or count characters in one click."
+  ogImage="/og-image.png"
+  ogImageAlt="Fancy & Unicode Text Font Generator — Real Text Repeater"
+  keywords="fancy text generator, unicode fonts, small caps text, copy and paste fonts, real text repeater"
   canonicalPath="/fancy-text/"
+  jsonLd={{
+    '@type': 'WebApplication',
+    name: 'Fancy Text Generator — Real Text Repeater',
+    url: `${SITE_META.url}/fancy-text/`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  }}
 >
   <PageHero
     eyebrow="UNICODE TYPOGRAPHY & BIG/SMALL TEXT"

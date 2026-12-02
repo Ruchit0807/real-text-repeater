@@ -12,7 +12,20 @@ import { SITE_META } from '../data/tools';
 <Layout
   title={`Case Converter — Uppercase, Title Case, camelCase & More | ${SITE_META.name}`}
   description="Convert text between UPPERCASE, lowercase, Title Case, Sentence case, aLtErNaTiNg, camelCase, PascalCase, snake_case, and kebab-case instantly."
+  ogTitle="Case Converter Online — Uppercase, Title Case & Developer Cases"
+  ogDescription="Switch text between 12 prose and developer case modes instantly in your browser with copy-and-paste export."
+  ogImage="/og-image.png"
+  ogImageAlt="Case Converter Online — Real Text Repeater"
+  keywords="case converter online, uppercase converter, title case converter, camelCase converter, snake_case converter"
   canonicalPath="/case-converter/"
+  jsonLd={{
+    '@type': 'WebApplication',
+    name: 'Case Converter — Real Text Repeater',
+    url: `${SITE_META.url}/case-converter/`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  }}
 >
   <PageHero
     eyebrow="CASE & IDENTIFIER CONVERTER"

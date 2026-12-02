@@ -6,17 +6,69 @@ import SendToMenu from '../components/SendToMenu.astro';
 import Icon from '../components/Icon.astro';
 import ToolCardsGrid from '../components/ToolCardsGrid.astro';
 import { SITE_META } from '../data/tools';
+
+const ZALGO_FAQS = [
+  {
+    q: 'What is a Zalgo text?',
+    a: 'Zalgo text (also known as glitch text or cursed letters) is regular text combined with stacked Unicode combining diacritical marks above, through, and below each character so it looks distorted or creepy.',
+  },
+  {
+    q: 'Why is Zalgo text banned?',
+    a: 'Many chat servers, games, and forums restrict extreme Zalgo text because stacking dozens of combining marks overflows vertical line boxes, covers adjacent messages, breaks screen readers, and can lag text rendering.',
+  },
+  {
+    q: 'How can I generate glitch text?',
+    a: 'Type your text into the Input box above, slide Glitch intensity between Level 1 and Level 15 (or click Mini, Normal, Crazy, or Max), toggle Above/Middle/Below marks, and click Copy.',
+  },
+  {
+    q: 'How to type Zalgo text?',
+    a: 'Normal keyboards cannot stack dozens of combining marks automatically. Type standard letters here and the Zalgo Text Generator adds the combining diacritics for instant copy and paste.',
+  },
+  {
+    q: 'How to type the cursed letters?',
+    a: 'Cursed letters are formed by appending Unicode combining marks (U+0300–U+036F) to standard characters. Adjust the slider above to generate cursed text or click “Unglitch (Strip Marks)” to remove them.',
+  },
+  {
+    q: 'How to make glitch text?',
+    a: 'Enter any word or sentence, pick a preset intensity, click Shuffle Style to vary the glitch pattern, and copy or send the output directly to the Text Repeater.',
+  },
+];
+
+const ZALGO_JSON_LD = [
+  {
+    '@type': 'WebApplication',
+    name: 'Zalgo Text Generator — Real Text Repeater',
+    url: `${SITE_META.url}/glitch-text/`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: ZALGO_FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
 ---
 
 <Layout
-  title={`Glitch & Zalgo Text Generator & Cleaner — ${SITE_META.name}`}
-  description="Create creepy Zalgo glitch text with adjustable intensity above, through, and below letters—or strip combining diacritics cleanly with one click."
+  title="Zalgo Text Generator — Glitch Text & Cleaner | Real Text Repeater"
+  description="Free Zalgo text generator to create creepy glitch text with adjustable above, middle, and below diacritics—plus one-click unglitch cleaner and Repeater handoff."
+  ogTitle="Zalgo Text Generator — Free Glitch Text Copy & Paste Tool"
+  ogDescription="Dial in Zalgo glitch intensity above, through, and below text, copy and paste into Discord or social bios, or unglitch corrupted text cleanly."
+  ogImage="/og-zalgo.png"
+  ogImageAlt="Zalgo Text Generator & Cleaner — Real Text Repeater"
+  keywords="zalgo text generator, glitch text generator, creepy text generator, zalgo copy and paste, unglitch text"
   canonicalPath="/glitch-text/"
+  jsonLd={ZALGO_JSON_LD}
 >
   <PageHero
-    eyebrow="COMBINING MARKS & CLEANER"
-    title="Glitch & Zalgo text generator and cleaner."
-    description="Dial in Zalgo distortion intensity across top, middle, and bottom diacritics, shuffle patterns, or unglitch corrupted text back to clean ASCII/Unicode."
+    eyebrow="ZALGO TEXT GENERATOR & CLEANER"
+    title="Zalgo Text Generator & Glitch Text Cleaner."
+    description="Use our free Zalgo text generator to customize glitch intensity above, through, and below letters, shuffle patterns, repeat output, or strip combining marks cleanly."
     compact
   />
 
@@ -166,6 +218,16 @@ import { SITE_META } from '../data/tools';
             <SendToMenu excludeId="glitch" buttonLabel="Send to tool" />
           </div>
         </div>
+      </div>
+
+      <!-- Zalgo Guide & FAQ -->
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        {ZALGO_FAQS.map((faq) => (
+          <div class="rounded-md border border-hairline bg-surface p-5">
+            <h2 class="text-[16px] font-semibold tracking-[-0.01em] text-ink">{faq.q}</h2>
+            <p class="mt-2 text-[14px] leading-5 text-body">{faq.a}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>

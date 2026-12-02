@@ -20,7 +20,20 @@ const MODES = [
 <Layout
   title={`Text Reverser & Upside Down Flipper — ${SITE_META.name}`}
   description="Reverse text backwards without breaking emojis, flip text 180 degrees upside down, reverse word order, or reverse multi-line lists."
+  ogTitle="Text Reverser & Upside Down Text Flipper — Emoji Safe"
+  ogDescription="Reverse characters, words, or lines without breaking emojis—and flip letters 180° upside down in one click."
+  ogImage="/og-image.png"
+  ogImageAlt="Text Reverser & Upside Down Flipper — Real Text Repeater"
+  keywords="reverse text, upside down text generator, flip text, backwards text copy and paste"
   canonicalPath="/reverse-flip/"
+  jsonLd={{
+    '@type': 'WebApplication',
+    name: 'Text Reverser & Upside Down Flipper — Real Text Repeater',
+    url: `${SITE_META.url}/reverse-flip/`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  }}
 >
   <PageHero
     eyebrow="ORIENTATION & MIRRORING"

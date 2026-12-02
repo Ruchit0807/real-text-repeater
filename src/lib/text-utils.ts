@@ -24,7 +24,7 @@ export const PLATFORM_LIMITS: PlatformLimit[] = [
   { id: 'seo-title', label: 'SEO Title', maxChars: 60 },
   { id: 'ig-bio', label: 'IG Bio', maxChars: 150 },
   { id: 'sms', label: 'SMS', maxChars: 160 },
-  { id: 'x', label: 'X / Post', maxChars: 280 },
+  { id: 'x', label: 'Twitter / X Post', maxChars: 280 },
   { id: 'discord', label: 'Discord', maxChars: 2000 },
   { id: 'ig-caption', label: 'IG Caption', maxChars: 2200 },
   { id: 'linkedin', label: 'LinkedIn', maxChars: 3000 },

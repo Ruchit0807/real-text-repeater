@@ -9,23 +9,138 @@ import { SITE_META } from '../data/tools';
 
 const quickChars = INVISIBLE_CHARS.filter((c) => c.featured);
 const bulkChars = INVISIBLE_CHARS.slice(0, 16);
+
+const INV_FAQS = [
+  {
+    q: 'How do I copy and paste invisible text using the invisible text box?',
+    a: 'Click “Copy Invisible Text” inside the Invisible Text Box or click any Quick Copy card above. If your browser blocks clipboard access, click Select Box and press Ctrl+C / ⌘+C to copy the invisible character manually.',
+  },
+  {
+    q: 'How to send text with invisible ink?',
+    a: 'On iPhone iMessage, type your text, press and hold the blue Send button, choose Bubble, and select Invisible Ink so recipients swipe to reveal it. To send invisible blank messages on WhatsApp, Discord, or social bios, copy Hangul Filler (U+3164) from the Invisible Text Box above.',
+  },
+  {
+    q: 'How to get invisible text in TikTok?',
+    a: 'Copy Hangul Filler (U+3164) from our Invisible Text Box, open TikTok Edit Profile, and paste it into your display Name or Bio to create a blank name or clean vertical spacing.',
+  },
+  {
+    q: 'How does invisible text for Instagram comments bypass work?',
+    a: 'Instagram automatically trims standard spaces (U+0020) in empty comments and bio line breaks. Non-collapsing Unicode fillers like Hangul Filler (U+3164) or Braille Pattern Blank (U+2800) preserve empty lines and blank-looking text while remaining subject to Instagram’s community rules.',
+  },
+  {
+    q: 'How to send a blank text?',
+    a: 'Click “Copy Invisible Text” inside the Invisible Text Box to copy U+3164, then paste it into WhatsApp, Discord, SMS, or Messenger and hit send.',
+  },
+  {
+    q: 'Which invisible text works best for Discord?',
+    a: 'For invisible text on Discord messages or empty server nicknames, Hangul Filler (U+3164) or Braille Pattern Blank (U+2800) works reliably across desktop and mobile clients.',
+  },
+  {
+    q: 'Why does a normal spacebar press fail when creating blank names or captions?',
+    a: 'Social apps automatically trim and collapse standard ASCII spaces (U+0020). Unicode filler characters like U+3164 are treated as valid glyphs by platforms while rendering completely blank on screen.',
+  },
+  {
+    q: 'How can I check if copied text actually contains an invisible character?',
+    a: 'Paste it into the Invisible Character X-Ray Inspector on this page to highlight every hidden Unicode codepoint and strip unwanted zero-width characters in one click.',
+  },
+];
+
+const INV_JSON_LD = [
+  {
+    '@type': 'WebApplication',
+    name: 'Invisible Text Generator — Real Text Repeater',
+    url: `${SITE_META.url}/invisible-character/`,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: INV_FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
 ---
 
 <Layout
-  title={`Invisible Character & Blank Text Generator (ㅤ) — ${SITE_META.name}`}
-  description="Copy invisible blank text (U+3164, U+2800, U+200B), generate bulk empty spaces, preserve Instagram bio line breaks, and inspect hidden Unicode characters."
+  title="Invisible Text Generator — Copy & Paste Invisible Text (ㅤ)"
+  description="Free invisible text generator to copy and paste invisible text for TikTok, Instagram, Discord & WhatsApp. Use our invisible text box, bulk tool & X-ray inspector."
+  ogTitle="Invisible Text Generator — Invisible Text Box & Copy-Paste Tool"
+  ogDescription="One-click invisible text copy and paste for TikTok bios, Instagram line breaks, Discord empty names, and WhatsApp messages. Verified Unicode fillers + X-ray inspector."
+  ogImage="/og-invisible.png"
+  ogImageAlt="Invisible Text Generator — Copy and Paste Invisible Text for TikTok, Instagram, and Discord"
+  keywords="invisible text generator, invisible text copy, invisible text copy and paste, copy and paste invisible text, invisible text box, invisible text for TikTok, invisible text for Instagram, invisible text discord"
   canonicalPath="/invisible-character/"
+  jsonLd={INV_JSON_LD}
 >
   <PageHero
-    eyebrow="BLANK TEXT & UNICODE INSPECTOR"
-    title="Invisible characters, zero-width tools & X-ray inspector."
-    description="Copy verified blank characters for WhatsApp messages, Discord empty names, Instagram line breaks, and gaming nicknames—or inspect and strip hidden Unicode characters from any pasted text."
+    eyebrow="INVISIBLE TEXT GENERATOR · COPY & PASTE"
+    title="Invisible Text Generator: Copy and Paste Invisible Text."
+    description="Use our one-click invisible text box to copy verified blank Unicode characters (U+3164, U+2800, U+200B) for TikTok, Instagram bios, Discord empty names, and WhatsApp—or inspect hidden characters."
     compact
   />
 
   <section class="py-10 sm:py-12">
     <div class="mx-auto max-w-[1200px] space-y-8 px-4 sm:px-6">
       <HandoffBanner />
+
+      <!-- 0. Interactive Invisible Text Box (Manual Select + One-Click Copy) -->
+      <div class="rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)] sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="mono-eyebrow text-mute">INVISIBLE TEXT BOX · INSTANT COPY</p>
+            <h2 class="mt-1 text-[20px] font-semibold tracking-[-0.02em] text-ink">
+              Invisible Text Box (Click to Copy or Select)
+            </h2>
+          </div>
+          <span class="rounded-[4px] border border-hairline bg-canvas px-2 py-0.5 font-mono text-[11px] text-mute" translate="no">
+            Default: U+3164 Hangul Filler
+          </span>
+        </div>
+
+        <p class="mt-2 text-[13px] leading-5 text-body">
+          Need fast <strong>invisible text copy and paste</strong>? The box below is pre-filled with a real
+          invisible character. Click <strong>Copy Invisible Text</strong>, or click <strong>Select Box</strong> and
+          paste into TikTok, Instagram, Discord, or WhatsApp.
+        </p>
+
+        <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div class="relative flex-1">
+            <label for="inv-text-box" class="sr-only">Invisible text box</label>
+            <input
+              id="inv-text-box"
+              type="text"
+              readonly
+              value={'\u3164'}
+              aria-label="Invisible text box containing Hangul Filler U+3164"
+              class="focus-ring h-11 w-full rounded-sm border border-hairline bg-canvas px-3.5 font-mono text-[15px] text-ink"
+            />
+            <span class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 font-mono text-[11px] text-mute">
+              [ 1 invisible char inside ]
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="inv-box-copy-btn"
+              class="focus-ring inline-flex h-11 items-center gap-1.5 rounded-sm bg-primary px-4 text-[13px] font-medium text-on-primary transition-opacity hover:opacity-90"
+            >
+              <Icon name="copy" class="h-4 w-4" />
+              <span>Copy Invisible Text</span>
+            </button>
+            <button
+              type="button"
+              id="inv-box-select-btn"
+              class="focus-ring inline-flex h-11 items-center rounded-sm border border-hairline bg-surface px-3.5 text-[13px] font-medium text-ink transition-colors hover:bg-hairline-soft"
+            >
+              Select Box
+            </button>
+          </div>
+        </div>
+      </div>
 
       <!-- 1. One-Click Quick Copy Cards -->
       <div>
@@ -469,6 +584,56 @@ const bulkChars = INVISIBLE_CHARS.slice(0, 16);
           </table>
         </div>
       </div>
+      <!-- 5. Platform Guides & FAQs -->
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)]">
+          <p class="mono-eyebrow mb-2 text-mute">TIKTOK GUIDE</p>
+          <h2 class="text-[17px] font-semibold tracking-[-0.02em] text-ink">
+            Invisible Text for TikTok Bios &amp; Names
+          </h2>
+          <p class="mt-2 text-[13px] leading-6 text-body">
+            To set a blank display name or clean line spacing with <strong>invisible text for TikTok</strong>, copy the
+            Hangul Filler (<code class="font-mono text-ink">U+3164</code>) from the Invisible Text Box above. Paste it
+            into Edit Profile → Name or Bio and save. If a single character is rejected, try pasting 2–3 characters from
+            Method 2.
+          </p>
+        </article>
+
+        <article class="rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)]">
+          <p class="mono-eyebrow mb-2 text-mute">INSTAGRAM GUIDE</p>
+          <h2 class="text-[17px] font-semibold tracking-[-0.02em] text-ink">
+            Invisible Text for Instagram Line Breaks
+          </h2>
+          <p class="mt-2 text-[13px] leading-6 text-body">
+            Instagram collapses empty lines inside captions and bios. Use our{' '}
+            <strong>invisible text for Instagram</strong> line-break formatter above to inject invisible spacers
+            automatically on blank lines, or copy <code class="font-mono text-ink">U+3164</code> directly to keep clean
+            paragraph gaps.
+          </p>
+        </article>
+
+        <article class="rounded-md border border-hairline bg-surface p-5 shadow-[var(--shadow-whisper)]">
+          <p class="mono-eyebrow mb-2 text-mute">DISCORD GUIDE</p>
+          <h2 class="text-[17px] font-semibold tracking-[-0.02em] text-ink">
+            Invisible Text Discord Names &amp; Messages
+          </h2>
+          <p class="mt-2 text-[13px] leading-6 text-body">
+            Need <strong>invisible text Discord</strong> nicknames or blank chat messages? Copy{' '}
+            <code class="font-mono text-ink">U+3164</code> or Braille Blank (<code class="font-mono text-ink">U+2800</code>)
+            for an empty server nickname, or generate a 10-character blank block in Method 2 for a clean empty Discord
+            message.
+          </p>
+        </article>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        {INV_FAQS.map((faq) => (
+          <div class="rounded-md border border-hairline bg-surface p-5">
+            <h3 class="text-[16px] font-semibold tracking-[-0.01em] text-ink">{faq.q}</h3>
+            <p class="mt-2 text-[14px] leading-5 text-body">{faq.a}</p>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -584,6 +749,23 @@ const bulkChars = INVISIBLE_CHARS.slice(0, 16);
       renderXray();
     }
   );
+
+  const invBoxInput = document.getElementById('inv-text-box') as HTMLInputElement | null;
+  if (invBoxInput) {
+    invBoxInput.value = '\u3164';
+  }
+
+  document.getElementById('inv-box-copy-btn')?.addEventListener('click', () => {
+    const val = invBoxInput?.value || '\u3164';
+    copyToClipboard(val, 'Copied invisible text to clipboard');
+  });
+
+  document.getElementById('inv-box-select-btn')?.addEventListener('click', () => {
+    if (!invBoxInput) return;
+    invBoxInput.focus();
+    invBoxInput.select();
+    showToast('Invisible text box selected — press Ctrl+C / ⌘+C');
+  });
 
   // Quick copy buttons & table copy buttons
   document.querySelectorAll<HTMLButtonElement>('[data-copy-char]').forEach((btn) => {
